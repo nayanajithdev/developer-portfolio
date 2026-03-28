@@ -926,6 +926,34 @@ img {
     gap: 18px;
 }
 
+.contact-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.contact-form-message {
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.contact-form-message-success {
+    border: 1px solid rgba(86, 200, 120, 0.2);
+    background: rgba(37, 91, 51, 0.28);
+    color: #dbffe3;
+}
+
+.contact-form-message-error {
+    border: 1px solid rgba(217, 90, 90, 0.2);
+    background: rgba(107, 39, 39, 0.28);
+    color: #ffe3e3;
+}
+
 .contact-form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

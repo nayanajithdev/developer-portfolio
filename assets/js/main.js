@@ -116,6 +116,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
+            options.forEach(function (option) {
+                var optionValue = option.getAttribute('data-value') || '';
+                option.classList.toggle('is-selected', optionValue === hiddenInput.value && optionValue !== '');
+            });
+
             trigger.addEventListener('click', function () {
                 var isOpen = select.classList.contains('is-open');
 

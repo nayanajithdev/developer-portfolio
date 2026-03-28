@@ -1,4 +1,5 @@
 /config/database.local.php
+/config/contact.local.php
 /.env
 /.env.*
 !.env.example

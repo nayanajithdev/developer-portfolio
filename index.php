@@ -1,7 +1,79 @@
 <?php
 declare(strict_types=1);
 
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_set_cookie_params([
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+
+    session_start();
+}
+
+$contactFormDefaults = [
+    'name' => '',
+    'email' => '',
+    'service_type' => '',
+    'budget_range' => '',
+    'message' => '',
+    'inquiry_type' => '',
+];
+
+$contactServices = [
+    'website' => 'Website',
+    'system' => 'System',
+    'bug_fix' => 'Bug Fix',
+    'redesign' => 'Redesign',
+    'other' => 'Other',
+];
+
+$contactInquiryTypes = [
+    'freelance_project' => 'Freelance project',
+    'job_contract' => 'Job/contract',
+    'other' => 'Other',
+];
+
+function contactCsrfToken(): string
+{
+    if (!isset($_SESSION['contact_csrf_token']) || !is_string($_SESSION['contact_csrf_token'])) {
+        $_SESSION['contact_csrf_token'] = bin2hex(random_bytes(32));
+    }
+
+    return $_SESSION['contact_csrf_token'];
+}
+
+function verifyContactCsrfToken(?string $token): bool
+{
+    if (!isset($_SESSION['contact_csrf_token']) || !is_string($_SESSION['contact_csrf_token'])) {
+        return false;
+    }
+
+    if ($token === null || $token === '') {
+        return false;
+    }
+
+    return hash_equals($_SESSION['contact_csrf_token'], $token);
+}
+
+function contactRedirect(string $fragment = '#contact'): void
+{
+    header('Location: ' . strtok($_SERVER['REQUEST_URI'] ?? '/', '?') . $fragment);
+    exit;
+}
+
 $siteTitle = 'D. Nayanajith | WordPress & eCommerce Developer';
+$contactFormData = $contactFormDefaults;
+$contactFormError = null;
+$contactFormSuccess = null;
+
+if (is_file(__DIR__ . '/config/contact.php')) {
+    require_once __DIR__ . '/config/contact.php';
+}
+
+if (isset($_SESSION['contact_form_success']) && is_string($_SESSION['contact_form_success'])) {
+    $contactFormSuccess = $_SESSION['contact_form_success'];
+    unset($_SESSION['contact_form_success']);
+}
 
 function projectTypeList(?string $projectType): array
 {
@@ -93,6 +165,88 @@ if (is_file(__DIR__ . '/config/database.php')) {
         // Keep the static fallback content if the database is unavailable.
     }
 }
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['form_type'] ?? '') === 'contact_inquiry') {
+    $contactFormData = [
+        'name' => trim((string) ($_POST['name'] ?? '')),
+        'email' => trim((string) ($_POST['email'] ?? '')),
+        'service_type' => trim((string) ($_POST['service_type'] ?? '')),
+        'budget_range' => trim((string) ($_POST['budget_range'] ?? '')),
+        'message' => trim((string) ($_POST['message'] ?? '')),
+        'inquiry_type' => trim((string) ($_POST['inquiry_type'] ?? '')),
+    ];
+
+    $honeypot = trim((string) ($_POST['website'] ?? ''));
+
+    if (!verifyContactCsrfToken($_POST['_csrf'] ?? null)) {
+        $contactFormError = 'The form session expired. Please refresh the page and try again.';
+    } elseif ($honeypot !== '') {
+        $contactFormError = 'Could not send your inquiry. Please try again.';
+    } elseif ($contactFormData['name'] === '' || mb_strlen($contactFormData['name']) < 2) {
+        $contactFormError = 'Please enter your name.';
+    } elseif (!filter_var($contactFormData['email'], FILTER_VALIDATE_EMAIL)) {
+        $contactFormError = 'Please enter a valid email address.';
+    } elseif (!isset($contactServices[$contactFormData['service_type']])) {
+        $contactFormError = 'Please select how I can help you.';
+    } elseif ($contactFormData['message'] === '' || mb_strlen($contactFormData['message']) < 10) {
+        $contactFormError = 'Please enter a short message about your project.';
+    } elseif ($contactFormData['inquiry_type'] !== '' && !isset($contactInquiryTypes[$contactFormData['inquiry_type']])) {
+        $contactFormError = 'Please select a valid inquiry type.';
+    } else {
+        $contactSettings = function_exists('contactConfig') ? contactConfig() : [
+            'to_email' => 'hello@ddnayanajith.online',
+            'from_email' => 'hello@ddnayanajith.online',
+            'from_name' => 'Portfolio Website',
+        ];
+
+        $recipientEmail = (string) ($contactSettings['to_email'] ?? 'hello@ddnayanajith.online');
+        $fromEmail = (string) ($contactSettings['from_email'] ?? $recipientEmail);
+        $fromName = (string) ($contactSettings['from_name'] ?? 'Portfolio Website');
+        $serviceLabel = $contactServices[$contactFormData['service_type']];
+        $inquiryLabel = $contactFormData['inquiry_type'] !== '' ? ($contactInquiryTypes[$contactFormData['inquiry_type']] ?? 'Not specified') : 'Not specified';
+        $budgetLabel = $contactFormData['budget_range'] !== '' ? $contactFormData['budget_range'] : 'Not specified';
+
+        $subject = sprintf('New inquiry from %s', $contactFormData['name']);
+        $bodyLines = [
+            'New inquiry received from the portfolio website.',
+            '',
+            'Name: ' . $contactFormData['name'],
+            'Email: ' . $contactFormData['email'],
+            'Service: ' . $serviceLabel,
+            'Budget range: ' . $budgetLabel,
+            'Inquiry type: ' . $inquiryLabel,
+            '',
+            'Message:',
+            $contactFormData['message'],
+        ];
+
+        $headers = [
+            'MIME-Version: 1.0',
+            'Content-Type: text/plain; charset=UTF-8',
+            'From: ' . $fromName . ' <' . $fromEmail . '>',
+            'Reply-To: ' . $contactFormData['email'],
+            'X-Mailer: PHP/' . PHP_VERSION,
+        ];
+
+        $mailSent = @mail(
+            $recipientEmail,
+            $subject,
+            implode(PHP_EOL, $bodyLines),
+            implode("\r\n", $headers)
+        );
+
+        if ($mailSent) {
+            $_SESSION['contact_form_success'] = 'Your inquiry was sent successfully. I will get back to you soon.';
+            contactRedirect();
+        }
+
+        $contactFormError = 'Could not send your inquiry right now. Please try again or contact me directly by email or WhatsApp.';
+    }
+}
+
+$selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contactServices[$contactFormData['service_type']])
+    ? $contactServices[$contactFormData['service_type']]
+    : 'Select a service';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -300,25 +454,37 @@ if (is_file(__DIR__ . '/config/database.php')) {
                         </div>
 
                         <div class="contact-form-card">
-                            <form class="contact-form">
+                            <form class="contact-form" method="post" action="#contact">
+                                <input type="hidden" name="form_type" value="contact_inquiry">
+                                <input type="hidden" name="_csrf" value="<?php echo htmlspecialchars(contactCsrfToken()); ?>">
+                                <input class="contact-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                                <?php if ($contactFormError !== null): ?>
+                                    <div class="contact-form-message contact-form-message-error"><?php echo htmlspecialchars($contactFormError); ?></div>
+                                <?php endif; ?>
+
+                                <?php if ($contactFormSuccess !== null): ?>
+                                    <div class="contact-form-message contact-form-message-success"><?php echo htmlspecialchars($contactFormSuccess); ?></div>
+                                <?php endif; ?>
+
                                 <div class="contact-form-grid">
                                     <label class="contact-field">
                                         <span>Name</span>
-                                        <input type="text" name="name" placeholder="Your name">
+                                        <input type="text" name="name" placeholder="Your name" value="<?php echo htmlspecialchars($contactFormData['name']); ?>" required>
                                     </label>
 
                                     <label class="contact-field">
                                         <span>Email</span>
-                                        <input type="email" name="email" placeholder="Your email">
+                                        <input type="email" name="email" placeholder="Your email" value="<?php echo htmlspecialchars($contactFormData['email']); ?>" required>
                                     </label>
                                 </div>
 
                                 <div class="contact-field">
                                     <span>How can we help you</span>
-                                    <div class="contact-select" data-contact-select>
-                                        <input type="hidden" name="service_type" value="">
+                                    <div class="contact-select <?php echo $contactFormData['service_type'] !== '' ? 'has-value' : ''; ?>" data-contact-select>
+                                        <input type="hidden" name="service_type" value="<?php echo htmlspecialchars($contactFormData['service_type']); ?>">
                                         <button class="contact-select-trigger" type="button" data-contact-select-trigger aria-expanded="false">
-                                            <span data-contact-select-value>Select a service</span>
+                                            <span data-contact-select-value><?php echo htmlspecialchars($selectedServiceLabel); ?></span>
                                             <span class="contact-select-arrow" aria-hidden="true"></span>
                                         </button>
 
@@ -334,36 +500,36 @@ if (is_file(__DIR__ . '/config/database.php')) {
 
                                 <label class="contact-field">
                                     <span>Budget Range</span>
-                                    <input type="text" name="budget_range" placeholder="$50 - $2000">
+                                    <input type="text" name="budget_range" placeholder="$50 - $2000" value="<?php echo htmlspecialchars($contactFormData['budget_range']); ?>">
                                 </label>
 
                                 <label class="contact-field">
                                     <span>Message</span>
-                                    <textarea name="message" rows="6" placeholder="Tell me about your project"></textarea>
+                                    <textarea name="message" rows="6" placeholder="Tell me about your project" required><?php echo htmlspecialchars($contactFormData['message']); ?></textarea>
                                 </label>
 
                                 <fieldset class="contact-field contact-choice-group">
                                     <label class="contact-choice">
-                                        <input type="checkbox" name="inquiry_type" value="freelance_project" data-single-checkbox>
+                                        <input type="checkbox" name="inquiry_type" value="freelance_project" data-single-checkbox <?php echo $contactFormData['inquiry_type'] === 'freelance_project' ? 'checked' : ''; ?>>
                                         <span class="contact-choice-box" aria-hidden="true"></span>
                                         <span class="contact-choice-text">Freelance project</span>
                                     </label>
 
                                     <label class="contact-choice">
-                                        <input type="checkbox" name="inquiry_type" value="job_contract" data-single-checkbox>
+                                        <input type="checkbox" name="inquiry_type" value="job_contract" data-single-checkbox <?php echo $contactFormData['inquiry_type'] === 'job_contract' ? 'checked' : ''; ?>>
                                         <span class="contact-choice-box" aria-hidden="true"></span>
                                         <span class="contact-choice-text">Job/contract</span>
                                     </label>
 
                                     <label class="contact-choice">
-                                        <input type="checkbox" name="inquiry_type" value="other" data-single-checkbox>
+                                        <input type="checkbox" name="inquiry_type" value="other" data-single-checkbox <?php echo $contactFormData['inquiry_type'] === 'other' ? 'checked' : ''; ?>>
                                         <span class="contact-choice-box" aria-hidden="true"></span>
                                         <span class="contact-choice-text">Other</span>
                                     </label>
                                 </fieldset>
 
                                 <div class="secondary-btn contact-form-action">
-                                    <button class="button button-secondary" type="button">
+                                    <button class="button button-secondary" type="submit">
                                         <span>Send Inquiry</span>
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
@@ -416,4 +582,3 @@ if (is_file(__DIR__ . '/config/database.php')) {
     <script src="assets/js/main.js"></script>
 </body>
 </html>
-
