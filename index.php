@@ -220,19 +220,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['form_type'] ?? ''
             $contactFormData['message'],
         ];
 
-        $headers = [
-            'MIME-Version: 1.0',
-            'Content-Type: text/plain; charset=UTF-8',
-            'From: ' . $fromName . ' <' . $fromEmail . '>',
-            'Reply-To: ' . $contactFormData['email'],
-            'X-Mailer: PHP/' . PHP_VERSION,
-        ];
-
-        $mailSent = @mail(
-            $recipientEmail,
+        $mailSent = function_exists('sendContactMessage') && sendContactMessage(
+            $contactSettings,
+            $contactFormData['email'],
+            $contactFormData['name'],
             $subject,
-            implode(PHP_EOL, $bodyLines),
-            implode("\r\n", $headers)
+            implode(PHP_EOL, $bodyLines)
         );
 
         if ($mailSent) {
