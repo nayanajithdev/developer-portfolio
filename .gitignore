@@ -1,0 +1,13 @@
+/config/database.local.php
+/.env
+/.env.*
+!.env.example
+
+/uploads/projects/*
+!/uploads/projects/.gitkeep
+
+/temp_ref_*.html
+/temp_ref_*.css
+
+Thumbs.db
+.DS_Store
