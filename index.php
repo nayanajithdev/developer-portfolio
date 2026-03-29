@@ -61,6 +61,26 @@ function contactRedirect(string $fragment = '#contact'): void
     exit;
 }
 
+function isAjaxRequest(): bool
+{
+    $requestedWith = strtolower((string) ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''));
+    $accept = strtolower((string) ($_SERVER['HTTP_ACCEPT'] ?? ''));
+
+    return $requestedWith === 'xmlhttprequest' || str_contains($accept, 'application/json');
+}
+
+function contactJsonResponse(bool $success, string $message, int $statusCode = 200): void
+{
+    http_response_code($statusCode);
+    header('Content-Type: application/json; charset=UTF-8');
+    echo json_encode([
+        'success' => $success,
+        'message' => $message,
+        'csrf' => contactCsrfToken(),
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
 $siteTitle = 'D. Nayanajith | WordPress & eCommerce Developer';
 $contactFormData = $contactFormDefaults;
 $contactFormError = null;
@@ -229,11 +249,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['form_type'] ?? ''
         );
 
         if ($mailSent) {
-            $_SESSION['contact_form_success'] = 'Your inquiry was sent successfully. I will get back to you soon.';
+            $successMessage = 'Your inquiry was sent successfully. I will get back to you soon.';
+
+            if (isAjaxRequest()) {
+                $contactFormData = $contactFormDefaults;
+                contactJsonResponse(true, $successMessage);
+            }
+
+            $_SESSION['contact_form_success'] = $successMessage;
             contactRedirect();
         }
 
         $contactFormError = 'Could not send your inquiry right now. Please try again or contact me directly by email or WhatsApp.';
+    }
+
+    if (isAjaxRequest()) {
+        contactJsonResponse(false, $contactFormError ?? 'Could not send your inquiry right now.', 422);
     }
 }
 
@@ -257,6 +288,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
         href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.21/dist/lenis.css">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -271,11 +303,45 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                     <a href="#home">Home</a>
                     <a href="#projects">Projects</a>
                     <a href="#about">About</a>
-                    <a href="#contact">Contact</a>
                 </nav>
 
-                <div class="primary-btn header-cta-wrap">
-                    <a class="button button-primary header-cta" href="#contact">Let's Talk</a>
+                <div class="header-actions">
+                    <a class="github-button" href="https://github.com/ddnayanajith" target="_blank" rel="noopener">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M7.99992 1.33331C7.12444 1.33331 6.25753 1.50575 5.4487 1.84078C4.63986 2.17581 3.90493 2.66688 3.28587 3.28593C2.03563 4.53618 1.33325 6.23187 1.33325 7.99998C1.33325 10.9466 3.24659 13.4466 5.89325 14.3333C6.22659 14.3866 6.33325 14.18 6.33325 14C6.33325 13.8466 6.33325 13.4266 6.33325 12.8733C4.48659 13.2733 4.09325 11.98 4.09325 11.98C3.78659 11.2066 3.35325 11 3.35325 11C2.74659 10.5866 3.39992 10.6 3.39992 10.6C4.06659 10.6466 4.41992 11.2866 4.41992 11.2866C4.99992 12.3 5.97992 12 6.35992 11.84C6.41992 11.4066 6.59325 11.1133 6.77992 10.9466C5.29992 10.78 3.74659 10.2066 3.74659 7.66665C3.74659 6.92665 3.99992 6.33331 4.43325 5.85998C4.36659 5.69331 4.13325 4.99998 4.49992 4.09998C4.49992 4.09998 5.05992 3.91998 6.33325 4.77998C6.85992 4.63331 7.43325 4.55998 7.99992 4.55998C8.56659 4.55998 9.13992 4.63331 9.66659 4.77998C10.9399 3.91998 11.4999 4.09998 11.4999 4.09998C11.8666 4.99998 11.6333 5.69331 11.5666 5.85998C11.9999 6.33331 12.2533 6.92665 12.2533 7.66665C12.2533 10.2133 10.6933 10.7733 9.20659 10.94C9.44659 11.1466 9.66659 11.5533 9.66659 12.1733C9.66659 13.0666 9.66659 13.7866 9.66659 14C9.66659 14.18 9.77325 14.3933 10.1133 14.3333C12.7599 13.44 14.6666 10.9466 14.6666 7.99998C14.6666 7.1245 14.4941 6.25759 14.1591 5.44876C13.8241 4.63992 13.333 3.90499 12.714 3.28593C12.0949 2.66688 11.36 2.17581 10.5511 1.84078C9.7423 1.50575 8.8754 1.33331 7.99992 1.33331V1.33331Z" fill="currentColor"></path>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+
+                    <div class="primary-btn header-cta-wrap">
+                        <a class="button button-primary header-cta" href="#contact">Let's Talk</a>
+                    </div>
+                </div>
+
+                <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" data-mobile-nav-toggle>
+                    <span class="mobile-nav-toggle-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="mobile-nav-panel" id="mobile-nav-panel" data-mobile-nav-panel hidden>
+                <div class="mobile-nav-backdrop" data-mobile-nav-close></div>
+
+                <div class="mobile-nav-sheet">
+                    <nav class="mobile-nav-links" aria-label="Mobile">
+                        <a href="#home" data-mobile-nav-link>Home</a>
+                        <a href="#projects" data-mobile-nav-link>Projects</a>
+                        <a href="#about" data-mobile-nav-link>About</a>
+                    </nav>
+
+                    <div class="mobile-nav-footer">
+                        <div class="primary-btn mobile-nav-cta">
+                            <a class="button button-primary" href="#contact" data-mobile-nav-link>Let's Talk</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>
@@ -447,18 +513,20 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                         </div>
 
                         <div class="contact-form-card">
-                            <form class="contact-form" method="post" action="#contact">
+                            <form class="contact-form" method="post" action="#contact" data-contact-form>
                                 <input type="hidden" name="form_type" value="contact_inquiry">
                                 <input type="hidden" name="_csrf" value="<?php echo htmlspecialchars(contactCsrfToken()); ?>">
                                 <input class="contact-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-                                <?php if ($contactFormError !== null): ?>
-                                    <div class="contact-form-message contact-form-message-error"><?php echo htmlspecialchars($contactFormError); ?></div>
-                                <?php endif; ?>
+                                <div class="contact-form-feedback" data-contact-form-feedback <?php echo ($contactFormError === null && $contactFormSuccess === null) ? 'hidden' : ''; ?>>
+                                    <?php if ($contactFormError !== null): ?>
+                                        <div class="contact-form-message contact-form-message-error"><?php echo htmlspecialchars($contactFormError); ?></div>
+                                    <?php endif; ?>
 
-                                <?php if ($contactFormSuccess !== null): ?>
-                                    <div class="contact-form-message contact-form-message-success"><?php echo htmlspecialchars($contactFormSuccess); ?></div>
-                                <?php endif; ?>
+                                    <?php if ($contactFormSuccess !== null): ?>
+                                        <div class="contact-form-message contact-form-message-success"><?php echo htmlspecialchars($contactFormSuccess); ?></div>
+                                    <?php endif; ?>
+                                </div>
 
                                 <div class="contact-form-grid">
                                     <label class="contact-field">
@@ -477,7 +545,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                                     <div class="contact-select <?php echo $contactFormData['service_type'] !== '' ? 'has-value' : ''; ?>" data-contact-select>
                                         <input type="hidden" name="service_type" value="<?php echo htmlspecialchars($contactFormData['service_type']); ?>">
                                         <button class="contact-select-trigger" type="button" data-contact-select-trigger aria-expanded="false">
-                                            <span data-contact-select-value><?php echo htmlspecialchars($selectedServiceLabel); ?></span>
+                                            <span data-contact-select-value data-default-label="Select a service"><?php echo htmlspecialchars($selectedServiceLabel); ?></span>
                                             <span class="contact-select-arrow" aria-hidden="true"></span>
                                         </button>
 
@@ -572,6 +640,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
             </div>
         </footer>
     </div>
+    <script src="https://unpkg.com/lenis@1.3.21/dist/lenis.min.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 </html>
