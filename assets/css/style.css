@@ -30,6 +30,7 @@ body {
     margin: 0;
     font-family: 'Geist', sans-serif;
     color: var(--text);
+    overflow-x: hidden;
     background:
         radial-gradient(circle at top left, rgba(184, 92, 56, 0.16), transparent 34%),
         radial-gradient(circle at 85% 15%, rgba(54, 106, 87, 0.16), transparent 24%),
@@ -48,7 +49,6 @@ img {
 
 .page-shell {
     min-height: 100vh;
-    overflow: hidden;
 }
 
 .container {
@@ -62,18 +62,24 @@ img {
     left: 0;
     width: 100%;
     z-index: 10;
-    padding: 20px 0;
+    padding: 15px 0;
     background: transparent;
     border-bottom: 0;
     -webkit-backdrop-filter: blur(0);
     backdrop-filter: blur(0);
-    transition: background-color 0.25s ease, -webkit-backdrop-filter 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.28s ease, background-color 0.25s ease, -webkit-backdrop-filter 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
+}
+
+.site-header.is-hidden {
+    transform: translateY(calc(-100% - 8px));
 }
 
 .site-header.is-scrolled {
     background: rgba(8, 8, 8, 0.64);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
 }
 
@@ -534,7 +540,7 @@ img {
 
 .portfolio-card {
     display: grid;
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: 7fr 4fr;
     gap: 40px;
     align-items: stretch;
     padding: 10px;
@@ -559,7 +565,7 @@ img {
 .portfolio-image {
     position: relative;
     width: 100%;
-    aspect-ratio: 7 / 5;
+    aspect-ratio: 3 / 2;
     overflow: hidden;
     border-radius: 18px;
     background: #0e0f13;
@@ -697,6 +703,48 @@ img {
     font-weight: 400;
 }
 
+.project-tech-pills span.tech-pill--default {
+    background: rgba(77, 126, 232, 0.12);
+    border-color: rgba(77, 126, 232, 0.24);
+    color: rgba(213, 226, 255, 0.92);
+}
+
+.project-tech-pills span.tech-pill--php {
+    background: rgba(147, 112, 219, 0.14);
+    border-color: rgba(147, 112, 219, 0.28);
+    color: rgba(234, 223, 255, 0.94);
+}
+
+.project-tech-pills span.tech-pill--wordpress {
+    background: rgba(33, 117, 154, 0.16);
+    border-color: rgba(33, 117, 154, 0.34);
+    color: rgba(220, 242, 250, 0.95);
+}
+
+.project-tech-pills span.tech-pill--html {
+    background: rgba(232, 122, 50, 0.14);
+    border-color: rgba(232, 122, 50, 0.28);
+    color: rgba(255, 229, 210, 0.94);
+}
+
+.project-tech-pills span.tech-pill--mysql {
+    background: rgba(112, 197, 255, 0.14);
+    border-color: rgba(112, 197, 255, 0.3);
+    color: rgba(224, 246, 255, 0.95);
+}
+
+.project-tech-pills span.tech-pill--css {
+    background: rgba(64, 119, 255, 0.14);
+    border-color: rgba(64, 119, 255, 0.28);
+    color: rgba(219, 229, 255, 0.94);
+}
+
+.project-tech-pills span.tech-pill--javascript {
+    background: rgba(232, 201, 72, 0.14);
+    border-color: rgba(232, 201, 72, 0.28);
+    color: rgba(255, 246, 199, 0.95);
+}
+
 .portfolio-controls {
     display: flex;
     justify-content: center;
@@ -754,40 +802,137 @@ img {
     color: #e8e8e8;
 }
 
-.project-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
-    gap: 40px;
-    align-items: center;
-    margin-bottom: 48px;
+.project-page-empty {
+    padding: 0;
 }
 
-.project-type {
+.project-gallery-section {
+    display: grid;
+    gap: 60px;
+}
+
+.project-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 70%) minmax(0, 30%);
+    gap: 60px;
+    align-items: start;
+}
+
+.project-layout-main,
+.project-layout-side {
+    display: grid;
+    gap: 50px;
+    align-self: start;
+}
+
+.project-layout-side {
+    position: sticky;
+    top: 120px;
+}
+
+
+.project-meta-list {
+    display: grid;
+    gap: 15px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.project-meta-item {
+    display: grid;
+    gap: 8px;
+}
+
+.project-meta-item + .project-meta-item {
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.project-meta-label {
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.project-meta-value {
+    margin: 0;
+    color: #e8e8e8;
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+.project-meta-action {
+    justify-self: stretch;
+}
+
+.project-meta-action .button {
+    width: 100%;
+    justify-content: center;
+    gap: 5px;
+}
+
+.project-tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.project-tech-pills span {
     display: inline-flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    min-height: 34px;
-    padding: 0 12px;
-    margin-bottom: 18px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #e8e8e8;
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
     font-size: 13px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: -0.2px;
+    font-weight: 400;
 }
 
-.project-type-text {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
+.project-gallery-heading-copy {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+    text-align: center;
 }
 
-.project-copy h1,
+.project-gallery-heading-copy h1 {
+    margin: 0;
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    line-height: 1.12;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+}
+
+.project-gallery {
+    display: block;
+}
+
+.project-gallery-main {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.project-gallery-main img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-gallery-main-empty {
+    aspect-ratio: 3 / 2;
+    background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 26%),
+        linear-gradient(150deg, rgba(14, 16, 23, 0.94) 0%, rgba(33, 46, 78, 0.7) 100%);
+}
+
 .project-not-found h1 {
     margin: 0 0 18px;
     max-width: 14ch;
@@ -797,7 +942,6 @@ img {
     letter-spacing: -0.05em;
 }
 
-.project-summary,
 .project-not-found p {
     margin: 0;
     max-width: 760px;
@@ -807,92 +951,24 @@ img {
     font-weight: 300;
 }
 
-.project-actions {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 32px;
-}
-
-.project-media,
-.project-media-placeholder {
-    width: 100%;
-    aspect-ratio: 5 / 4;
-    overflow: hidden;
-    border-radius: 22px;
-}
-
-.project-media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.project-media-placeholder {
-    background:
-        radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 26%),
-        linear-gradient(150deg, rgba(14, 16, 23, 0.94) 0%, rgba(33, 46, 78, 0.7) 100%);
-}
-
-.project-content-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
-    gap: 28px;
-    align-items: start;
-}
-
-.project-content-panel,
-.project-side-card {
-    padding: 28px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
-}
-
-.project-content-panel h2,
-.project-side-card h3 {
-    margin: 0 0 16px;
-    font-size: 1.35rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-}
-
-.project-description p,
-.project-side-card p {
-    margin: 0 0 16px;
+.project-description p {
+    margin: 0 0 5px;
     color: #bbbbbb;
     line-height: 1.85;
     font-weight: 300;
 }
 
-.project-description p:last-child,
-.project-side-card p:last-child {
-    margin-bottom: 0;
-}
-
-.project-sidebar {
-    display: grid;
-    gap: 16px;
-}
-
-.project-tech-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.project-tech-list span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 34px;
-    padding: 0 12px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #d8d8d8;
-    font-size: 13px;
+.project-description h3 {
+    margin: 0 0 10px;
+    color: #e8e8e8;
+    font-size: 1.5rem;
     font-weight: 500;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.project-description p:last-child {
+    margin-bottom: 0;
 }
 
 .project-not-found {
@@ -1480,8 +1556,6 @@ img {
     }
 
     .portfolio-header,
-    .project-hero,
-    .project-content-grid,
     .about-grid,
     .contact-layout {
         grid-template-columns: 1fr;
@@ -1553,7 +1627,7 @@ img {
     }
 
     .portfolio-heading h2,
-    .project-copy h1,
+    .project-gallery-heading-copy h1,
     .project-not-found h1,
     .about-copy h2,
     .contact-copy h2 {
@@ -1561,7 +1635,6 @@ img {
     }
 
     .portfolio-intro,
-    .project-summary,
     .project-not-found p,
     .about-text,
     .contact-intro {
@@ -1596,8 +1669,12 @@ img {
         padding: 130px 0 80px;
     }
 
-    .project-content-panel,
-    .project-side-card {
+    .project-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .project-meta-list {
         padding: 20px;
     }
 

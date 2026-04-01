@@ -427,15 +427,6 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
 
                                                 <div class="portfolio-details-bottom">
                                                     <p><?php echo htmlspecialchars($item['summary']); ?></p>
-
-                                                    <div class="portfolio-meta">
-                                                        <?php foreach (array_slice(preg_split('/[\r\n,]+/', (string) ($item['technologies_used'] ?? '')) ?: [], 0, 4) as $technology): ?>
-                                                            <?php $technology = trim((string) $technology); ?>
-                                                            <?php if ($technology !== ''): ?>
-                                                                <span><?php echo htmlspecialchars($technology); ?></span>
-                                                            <?php endif; ?>
-                                                        <?php endforeach; ?>
-                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

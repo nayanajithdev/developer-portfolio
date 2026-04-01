@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var header = document.querySelector('.site-header');
     var mobileNavToggle = document.querySelector('[data-mobile-nav-toggle]');
     var mobileNavPanel = document.querySelector('[data-mobile-nav-panel]');
+    var lastScrollY = window.scrollY;
 
     function initLenis() {
         if (typeof window.Lenis !== 'function') {
@@ -45,6 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
             syncMobileHeaderHeight();
             mobileNavPanel.hidden = false;
             mobileNavToggle.setAttribute('aria-expanded', 'true');
+            header.classList.remove('is-hidden');
             document.body.style.overflow = 'hidden';
 
             window.requestAnimationFrame(function () {
@@ -129,6 +131,35 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             header.classList.remove('is-scrolled');
         }
+    }
+
+    function syncHeaderVisibility() {
+        if (!header) {
+            return;
+        }
+
+        var currentScrollY = window.scrollY;
+        var scrollDelta = currentScrollY - lastScrollY;
+
+        if (header.classList.contains('mobile-nav-open')) {
+            header.classList.remove('is-hidden');
+            lastScrollY = currentScrollY;
+            return;
+        }
+
+        if (currentScrollY <= 20) {
+            header.classList.remove('is-hidden');
+            lastScrollY = currentScrollY;
+            return;
+        }
+
+        if (scrollDelta > 6) {
+            header.classList.add('is-hidden');
+        } else if (scrollDelta < -6) {
+            header.classList.remove('is-hidden');
+        }
+
+        lastScrollY = currentScrollY;
     }
 
     function initPortfolioSlider() {
@@ -429,7 +460,11 @@ document.addEventListener('DOMContentLoaded', function () {
     initLenis();
     initMobileNav();
     syncHeaderState();
-    window.addEventListener('scroll', syncHeaderState, { passive: true });
+    syncHeaderVisibility();
+    window.addEventListener('scroll', function () {
+        syncHeaderState();
+        syncHeaderVisibility();
+    }, { passive: true });
     initPortfolioSlider();
     initSingleCheckboxGroups();
     initContactSelects();

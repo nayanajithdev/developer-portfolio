@@ -10,6 +10,8 @@ function projectDefaults(): array
         'id' => null,
         'title' => '',
         'slug' => '',
+        'client_name' => '',
+        'project_year' => '',
         'project_type' => '',
         'summary' => '',
         'description' => '',
@@ -122,17 +124,34 @@ function projectSlugExists(string $slug, ?int $ignoreId = null): bool
     return (int) $statement->fetchColumn() > 0;
 }
 
+function normalizeProjectLiveUrl(string $value): string
+{
+    $value = trim($value);
+
+    if ($value === '') {
+        return '';
+    }
+
+    if (!preg_match('/^[a-z][a-z0-9+\-.]*:\/\//i', $value)) {
+        $value = 'https://' . ltrim($value, '/');
+    }
+
+    return $value;
+}
+
 function validateProjectInput(array $input, ?array $file = null, ?int $ignoreId = null): array
 {
     $data = projectDefaults();
     $data['title'] = trim((string) ($input['title'] ?? ''));
     $data['slug'] = trim((string) ($input['slug'] ?? ''));
+    $data['client_name'] = trim((string) ($input['client_name'] ?? ''));
+    $data['project_year'] = trim((string) ($input['project_year'] ?? ''));
     $data['project_type'] = trim((string) ($input['project_type'] ?? ''));
     $data['summary'] = trim((string) ($input['summary'] ?? ''));
-    $data['description'] = trim((string) ($input['description'] ?? ''));
+    $data['description'] = sanitizeProjectDescription((string) ($input['description'] ?? ''));
     $data['technologies_used'] = trim((string) ($input['technologies_used'] ?? ''));
     $data['image_alt'] = trim((string) ($input['image_alt'] ?? ''));
-    $data['live_url'] = trim((string) ($input['live_url'] ?? ''));
+    $data['live_url'] = normalizeProjectLiveUrl((string) ($input['live_url'] ?? ''));
     $data['sort_order'] = max(0, (int) ($input['sort_order'] ?? 0));
     $data['is_featured'] = isset($input['is_featured']) ? 1 : 0;
     $data['is_published'] = isset($input['is_published']) ? 1 : 0;
@@ -167,6 +186,17 @@ function validateProjectInput(array $input, ?array $file = null, ?int $ignoreId 
         $errors['live_url'] = 'Enter a valid live URL.';
     }
 
+    if ($data['project_year'] !== '') {
+        $year = (int) $data['project_year'];
+        $currentYear = (int) date('Y') + 1;
+
+        if (!preg_match('/^\d{4}$/', $data['project_year']) || $year < 1900 || $year > $currentYear) {
+            $errors['project_year'] = 'Enter a valid 4-digit year.';
+        } else {
+            $data['project_year'] = (string) $year;
+        }
+    }
+
     if ($file !== null && (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
         $uploadError = validateProjectImageUpload($file);
 
@@ -176,6 +206,27 @@ function validateProjectInput(array $input, ?array $file = null, ?int $ignoreId 
     }
 
     return [$data, $errors];
+}
+
+function sanitizeProjectDescription(string $html): string
+{
+    $html = trim($html);
+
+    if ($html === '') {
+        return '';
+    }
+
+    $html = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $html) ?? $html;
+    $html = preg_replace('/<style\b[^>]*>.*?<\/style>/is', '', $html) ?? $html;
+    $html = preg_replace('/\son\w+=(["\']).*?\1/iu', '', $html) ?? $html;
+    $html = preg_replace('/\son\w+=([^\s>]+)/iu', '', $html) ?? $html;
+    $html = preg_replace('/\sstyle=(["\']).*?\1/iu', '', $html) ?? $html;
+    $html = preg_replace('/\sstyle=([^\s>]+)/iu', '', $html) ?? $html;
+    $html = preg_replace('/href=(["\'])\s*javascript:.*?\1/iu', 'href="#"', $html) ?? $html;
+    $html = preg_replace('/href=([\"\'])?\s*data:.*?([\"\'])?/iu', 'href="#"', $html) ?? $html;
+    $html = strip_tags($html, '<p><br><strong><em><u><s><a><ul><ol><li><blockquote><h2><h3><h4>');
+
+    return trim($html);
 }
 
 function validateProjectImageUpload(array $file): ?string
@@ -269,7 +320,6 @@ function deleteProjectImageFile(?string $relativePath): void
         unlink($fullPath);
     }
 }
-
 function createProject(array $data, ?array $file = null): int
 {
     $imagePath = null;
@@ -280,10 +330,10 @@ function createProject(array $data, ?array $file = null): int
 
     $statement = database()->prepare(
         'INSERT INTO projects (
-            title, slug, project_type, summary, description, technologies_used,
+            title, slug, client_name, project_year, project_type, summary, description, technologies_used,
             image_path, image_alt, live_url, sort_order, is_featured, is_published
          ) VALUES (
-            :title, :slug, :project_type, :summary, :description, :technologies_used,
+            :title, :slug, :client_name, :project_year, :project_type, :summary, :description, :technologies_used,
             :image_path, :image_alt, :live_url, :sort_order, :is_featured, :is_published
          )'
     );
@@ -291,6 +341,8 @@ function createProject(array $data, ?array $file = null): int
     $statement->execute([
         'title' => $data['title'],
         'slug' => uniqueProjectSlug($data['slug']),
+        'client_name' => $data['client_name'] !== '' ? $data['client_name'] : null,
+        'project_year' => $data['project_year'] !== '' ? (int) $data['project_year'] : null,
         'project_type' => $data['project_type'],
         'summary' => $data['summary'],
         'description' => $data['description'] !== '' ? $data['description'] : null,
@@ -321,6 +373,8 @@ function updateProject(array $project, array $data, ?array $file = null): void
          SET
             title = :title,
             slug = :slug,
+            client_name = :client_name,
+            project_year = :project_year,
             project_type = :project_type,
             summary = :summary,
             description = :description,
@@ -338,6 +392,8 @@ function updateProject(array $project, array $data, ?array $file = null): void
         'id' => (int) $project['id'],
         'title' => $data['title'],
         'slug' => uniqueProjectSlug($data['slug'], (int) $project['id']),
+        'client_name' => $data['client_name'] !== '' ? $data['client_name'] : null,
+        'project_year' => $data['project_year'] !== '' ? (int) $data['project_year'] : null,
         'project_type' => $data['project_type'],
         'summary' => $data['summary'],
         'description' => $data['description'] !== '' ? $data['description'] : null,

@@ -49,6 +49,7 @@ $formAction = appUrl('/admin/projects/edit.php?id=' . $projectId);
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo htmlspecialchars(appUrl('/admin/assets/admin.css')); ?>">
 </head>
 <body>
@@ -57,6 +58,12 @@ $formAction = appUrl('/admin/projects/edit.php?id=' . $projectId);
             <div>
                 <h1>Edit Project</h1>
                 <p>Update project details, image, status, and order.</p>
+            </div>
+            <div class="admin-topbar-actions">
+                <a class="admin-link" href="<?php echo htmlspecialchars(appUrl('/admin/projects/index.php')); ?>">Back to Projects</a>
+                <?php if (!empty($project['slug'])): ?>
+                    <a class="admin-link" href="<?php echo htmlspecialchars(appUrl('/projects/' . $project['slug'])); ?>" target="_blank" rel="noopener">View Project</a>
+                <?php endif; ?>
             </div>
         </header>
 
@@ -72,5 +79,7 @@ $formAction = appUrl('/admin/projects/edit.php?id=' . $projectId);
             <?php require __DIR__ . '/form.php'; ?>
         </section>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script src="<?php echo htmlspecialchars(appUrl('/admin/assets/admin.js')); ?>"></script>
 </body>
 </html>

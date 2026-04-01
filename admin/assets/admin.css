@@ -86,9 +86,134 @@ a {
     font: inherit;
 }
 
+.admin-field input[type='file'] {
+    padding: 10px 12px;
+    line-height: 1.4;
+}
+
+.admin-field input[type='file']::file-selector-button {
+    margin-right: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.admin-field input[type='file']::-webkit-file-upload-button {
+    margin-right: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
 .admin-field input:focus {
     outline: 0;
     border-color: rgba(255, 255, 255, 0.18);
+}
+
+.admin-rich-text-shell {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--panel);
+}
+
+.admin-rich-text-shell .ql-toolbar.ql-snow {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-soft);
+    padding: 10px 12px;
+    box-shadow: none;
+}
+
+.admin-rich-text-shell .ql-container.ql-snow {
+    border: 0;
+    min-height: 240px;
+    color: var(--text);
+    font: inherit;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.admin-rich-text-shell .ql-editor {
+    min-height: 240px;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
+    padding: 16px;
+}
+
+.admin-rich-text-shell .ql-editor.ql-blank::before {
+    color: rgba(255, 255, 255, 0.32);
+    font-style: normal;
+}
+
+.admin-rich-text-shell .ql-stroke {
+    stroke: rgba(255, 255, 255, 0.72);
+}
+
+.admin-rich-text-shell .ql-fill {
+    fill: rgba(255, 255, 255, 0.72);
+}
+
+.admin-rich-text-shell .ql-picker {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.admin-rich-text-shell .ql-picker-options {
+    background: var(--panel-soft);
+    border-color: var(--line) !important;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.admin-rich-text-shell .ql-snow .ql-tooltip {
+    background: var(--panel-soft);
+    border-color: var(--line);
+    color: var(--text);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.admin-rich-text-shell .ql-snow .ql-tooltip input[type='text'] {
+    min-height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+}
+
+.admin-rich-text-shell .ql-toolbar.ql-snow,
+.admin-rich-text-shell .ql-container.ql-snow,
+.admin-rich-text-shell .ql-snow .ql-picker-options,
+.admin-rich-text-shell .ql-snow .ql-tooltip,
+.admin-rich-text-shell .ql-snow .ql-tooltip input[type='text'] {
+    border-color: var(--line) !important;
+}
+
+.admin-rich-text-shell .ql-toolbar button:hover .ql-stroke,
+.admin-rich-text-shell .ql-toolbar button:focus .ql-stroke,
+.admin-rich-text-shell .ql-toolbar .ql-picker-label:hover .ql-stroke,
+.admin-rich-text-shell .ql-toolbar .ql-picker-label:focus .ql-stroke {
+    stroke: rgba(255, 255, 255, 0.92);
+}
+
+.admin-rich-text-shell .ql-toolbar button:hover .ql-fill,
+.admin-rich-text-shell .ql-toolbar button:focus .ql-fill,
+.admin-rich-text-shell .ql-toolbar .ql-picker-label:hover .ql-fill,
+.admin-rich-text-shell .ql-toolbar .ql-picker-label:focus .ql-fill {
+    fill: rgba(255, 255, 255, 0.92);
 }
 
 .admin-button {
@@ -234,6 +359,7 @@ a {
     .admin-form-grid {
         grid-template-columns: 1fr;
     }
+
 }
 
 @media (max-width: 560px) {

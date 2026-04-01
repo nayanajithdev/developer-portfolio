@@ -41,6 +41,7 @@ $formAction = appUrl('/admin/projects/create.php');
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo htmlspecialchars(appUrl('/admin/assets/admin.css')); ?>">
 </head>
 <body>
@@ -49,6 +50,9 @@ $formAction = appUrl('/admin/projects/create.php');
             <div>
                 <h1>Add Project</h1>
                 <p>Create a new portfolio item for the website slider.</p>
+            </div>
+            <div class="admin-topbar-actions">
+                <a class="admin-link" href="<?php echo htmlspecialchars(appUrl('/admin/projects/index.php')); ?>">Back to Projects</a>
             </div>
         </header>
 
@@ -64,5 +68,7 @@ $formAction = appUrl('/admin/projects/create.php');
             <?php require __DIR__ . '/form.php'; ?>
         </section>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script src="<?php echo htmlspecialchars(appUrl('/admin/assets/admin.js')); ?>"></script>
 </body>
 </html>

@@ -1,0 +1,3 @@
+ALTER TABLE projects
+    ADD COLUMN client_name VARCHAR(150) DEFAULT NULL AFTER slug,
+    ADD COLUMN project_year SMALLINT UNSIGNED DEFAULT NULL AFTER client_name;

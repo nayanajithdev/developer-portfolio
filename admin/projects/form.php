@@ -29,6 +29,17 @@ $isEditMode = !empty($project['id']);
         </div>
 
         <div class="admin-field">
+            <label for="client_name">Client</label>
+            <input id="client_name" type="text" name="client_name" value="<?php echo htmlspecialchars((string) $project['client_name']); ?>" placeholder="Client name">
+        </div>
+
+        <div class="admin-field">
+            <label for="project_year">Year</label>
+            <input id="project_year" type="text" name="project_year" value="<?php echo htmlspecialchars((string) $project['project_year']); ?>" placeholder="2026" inputmode="numeric">
+            <?php if (isset($errors['project_year'])): ?><small class="admin-field-error"><?php echo htmlspecialchars($errors['project_year']); ?></small><?php endif; ?>
+        </div>
+
+        <div class="admin-field">
             <label for="slug">Project URL Slug</label>
             <input id="slug" type="text" name="slug" value="<?php echo htmlspecialchars((string) $project['slug']); ?>" placeholder="project-name">
             <small class="admin-field-note">This becomes the project URL. Example: `/projects/project-name`</small>
@@ -42,7 +53,8 @@ $isEditMode = !empty($project['id']);
 
         <div class="admin-field">
             <label for="live_url">Live URL</label>
-            <input id="live_url" type="url" name="live_url" value="<?php echo htmlspecialchars((string) $project['live_url']); ?>" placeholder="https://example.com">
+            <input id="live_url" type="text" name="live_url" value="<?php echo htmlspecialchars((string) $project['live_url']); ?>" placeholder="example.com">
+            <small class="admin-field-note">You can enter a full URL or just the domain. `https://` will be added automatically.</small>
             <?php if (isset($errors['live_url'])): ?><small class="admin-field-error"><?php echo htmlspecialchars($errors['live_url']); ?></small><?php endif; ?>
         </div>
 
@@ -60,7 +72,10 @@ $isEditMode = !empty($project['id']);
 
     <div class="admin-field">
         <label for="description">Description</label>
-        <textarea id="description" name="description" rows="8"><?php echo htmlspecialchars((string) $project['description']); ?></textarea>
+        <div class="admin-rich-text-shell" data-rich-text-shell>
+            <textarea id="description" class="admin-rich-text-input" name="description" rows="8" hidden data-rich-text-input><?php echo htmlspecialchars((string) $project['description']); ?></textarea>
+            <div class="admin-rich-text-editor" data-rich-text-editor><?php echo (string) $project['description']; ?></div>
+        </div>
     </div>
 
     <div class="admin-field">
@@ -94,9 +109,5 @@ $isEditMode = !empty($project['id']);
 
     <div class="admin-actions">
         <button class="admin-button" type="submit"><?php echo htmlspecialchars($submitLabel); ?></button>
-        <a class="admin-link" href="<?php echo htmlspecialchars(appUrl('/admin/projects/index.php')); ?>">Back to Projects</a>
-        <?php if ($isEditMode && !empty($project['slug'])): ?>
-            <a class="admin-link" href="<?php echo htmlspecialchars(appUrl('/projects/' . $project['slug'])); ?>" target="_blank" rel="noopener">View Project</a>
-        <?php endif; ?>
     </div>
 </form>
