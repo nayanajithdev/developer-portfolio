@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
             closeTimer = window.setTimeout(function () {
                 mobileNavPanel.hidden = true;
                 closeTimer = null;
-            }, 220);
+            }, 340);
         }
 
         mobileNavToggle.addEventListener('click', function () {
@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            if (!header.contains(event.target)) {
+            if (!header.contains(event.target) && !mobileNavPanel.contains(event.target)) {
                 closeNav();
             }
         });
@@ -201,6 +201,181 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         syncSlider();
+    }
+
+    function initTestimonialsSlider() {
+        var slider = document.querySelector('[data-testimonials-slider]');
+
+        if (!slider) {
+            return;
+        }
+
+        var track = slider.querySelector('[data-testimonials-track]');
+        var slides = slider.querySelectorAll('[data-testimonial-slide]');
+        var prevButton = slider.querySelector('[data-testimonials-prev]');
+        var nextButton = slider.querySelector('[data-testimonials-next]');
+
+        if (!track || slides.length === 0 || !prevButton || !nextButton) {
+            return;
+        }
+
+        function getStep() {
+            var firstSlide = slides[0];
+            if (!firstSlide) {
+                return 0;
+            }
+
+            var trackStyles = window.getComputedStyle(track);
+            var gap = parseFloat(trackStyles.columnGap || trackStyles.gap || '0') || 0;
+            return firstSlide.getBoundingClientRect().width + gap;
+        }
+
+        prevButton.addEventListener('click', function () {
+            track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        });
+
+        nextButton.addEventListener('click', function () {
+            track.scrollBy({ left: getStep(), behavior: 'smooth' });
+        });
+    }
+
+    function initTestimonialReviewModal() {
+        var modal = document.querySelector('[data-review-modal]');
+        var slides = document.querySelectorAll('[data-testimonial-slide]');
+
+        if (!modal || !slides.length) {
+            return;
+        }
+
+        var modalText = modal.querySelector('[data-review-modal-text]');
+        var modalName = modal.querySelector('[data-review-modal-name]');
+        var modalLocation = modal.querySelector('[data-review-modal-location]');
+        var modalSource = modal.querySelector('[data-review-modal-source]');
+        var modalSourceLabel = modal.querySelector('[data-review-modal-source-label]');
+        var modalStars = modal.querySelector('[data-review-modal-stars]');
+        var modalAvatar = modal.querySelector('[data-review-modal-avatar]');
+        var modalAvatarLetter = modal.querySelector('[data-review-modal-avatar-letter]');
+        var closeButtons = modal.querySelectorAll('[data-review-close]');
+        var wordLimit = 30;
+
+        function buildStarsMarkup(rating) {
+            var fills = [];
+            var markup = '';
+            var star;
+
+            for (star = 0; star < 5; star += 1) {
+                fills.push(Math.round(Math.max(0, Math.min(1, rating - star)) * 100));
+            }
+
+            fills.forEach(function (fill) {
+                markup += '<span class="testimonial-star" aria-hidden="true">' +
+                    '<svg class="testimonial-star-base" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>' +
+                    '</svg>' +
+                    '<span class="testimonial-star-fill" style="width: ' + fill + '%;">' +
+                        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+                            '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>' +
+                        '</svg>' +
+                    '</span>' +
+                '</span>';
+            });
+
+            return markup;
+        }
+
+        function openModal(slide) {
+            var reviewText = slide.getAttribute('data-review-text') || '';
+            var clientName = slide.getAttribute('data-review-name') || 'Client';
+            var clientLocation = slide.getAttribute('data-review-location') || '';
+            var sourceText = slide.getAttribute('data-review-source-text') || 'Source';
+            var sourceLink = slide.getAttribute('data-review-source-link') || '#';
+            var avatarLetter = slide.getAttribute('data-review-avatar-letter') || 'C';
+            var avatarImage = slide.getAttribute('data-review-avatar-image') || '';
+            var stars = parseFloat(slide.getAttribute('data-review-stars') || '5');
+
+            if (modalText) {
+                modalText.textContent = reviewText;
+            }
+
+            if (modalName) {
+                modalName.textContent = clientName;
+            }
+
+            if (modalLocation) {
+                modalLocation.textContent = clientLocation;
+            }
+
+            if (modalSource) {
+                modalSource.setAttribute('href', sourceLink);
+            }
+
+            if (modalSourceLabel) {
+                modalSourceLabel.textContent = sourceText;
+            }
+
+            if (modalStars) {
+                modalStars.innerHTML = buildStarsMarkup(stars);
+                modalStars.setAttribute('aria-label', (slide.getAttribute('data-review-stars') || '5') + ' out of 5 stars');
+            }
+
+            if (modalAvatar) {
+                if (avatarImage !== '') {
+                    modalAvatar.innerHTML = '<img src="' + avatarImage.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '" alt="' + clientName.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '">';
+                } else if (modalAvatarLetter) {
+                    modalAvatar.innerHTML = '<span aria-hidden="true">' + avatarLetter.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span>';
+                }
+            }
+
+            modal.hidden = false;
+            document.body.classList.add('has-review-modal');
+        }
+
+        function closeModal() {
+            modal.hidden = true;
+            document.body.classList.remove('has-review-modal');
+        }
+
+        slides.forEach(function (slide) {
+            var quote = slide.querySelector('.testimonial-quote');
+            var fullText = slide.getAttribute('data-review-text') || '';
+            var words;
+            var previewText;
+            var moreButton;
+
+            if (!quote) {
+                return;
+            }
+
+            words = fullText.trim().match(/\S+/g) || [];
+
+            if (words.length <= wordLimit) {
+                return;
+            }
+
+            previewText = words.slice(0, wordLimit).join(' ');
+            quote.textContent = previewText;
+
+            moreButton = document.createElement('button');
+            moreButton.className = 'testimonial-more';
+            moreButton.type = 'button';
+            moreButton.textContent = '...See more';
+            moreButton.addEventListener('click', function (event) {
+                event.preventDefault();
+                openModal(slide);
+            });
+
+            quote.appendChild(moreButton);
+        });
+
+        closeButtons.forEach(function (button) {
+            button.addEventListener('click', closeModal);
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !modal.hidden) {
+                closeModal();
+            }
+        });
     }
 
     function initSingleCheckboxGroups() {
@@ -466,6 +641,8 @@ document.addEventListener('DOMContentLoaded', function () {
         syncHeaderVisibility();
     }, { passive: true });
     initPortfolioSlider();
+    initTestimonialsSlider();
+    initTestimonialReviewModal();
     initSingleCheckboxGroups();
     initContactSelects();
     initContactForm();

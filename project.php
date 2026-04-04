@@ -85,6 +85,7 @@ $siteDescription = $project !== null && trim((string) ($project['summary'] ?? ''
                     <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#home')); ?>">Home</a>
                     <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#projects')); ?>">Projects</a>
                     <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#about')); ?>">About</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>">Contact</a>
                 </nav>
 
                 <div class="header-actions">
@@ -108,25 +109,33 @@ $siteDescription = $project !== null && trim((string) ($project['summary'] ?? ''
                     </span>
                 </button>
             </div>
+        </header>
 
-            <div class="mobile-nav-panel" id="mobile-nav-panel" data-mobile-nav-panel hidden>
-                <div class="mobile-nav-backdrop" data-mobile-nav-close></div>
+        <div class="mobile-nav-panel" id="mobile-nav-panel" data-mobile-nav-panel hidden>
+            <div class="mobile-nav-backdrop" data-mobile-nav-close></div>
 
-                <div class="mobile-nav-sheet">
-                    <nav class="mobile-nav-links" aria-label="Mobile">
-                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#home')); ?>" data-mobile-nav-link>Home</a>
-                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#projects')); ?>" data-mobile-nav-link>Projects</a>
-                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#about')); ?>" data-mobile-nav-link>About</a>
-                    </nav>
+            <div class="mobile-nav-sheet">
+                <nav class="mobile-nav-links" aria-label="Mobile">
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#home')); ?>" data-mobile-nav-link>Home</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#projects')); ?>" data-mobile-nav-link>Projects</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#about')); ?>" data-mobile-nav-link>About</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>" data-mobile-nav-link>Contact</a>
+                </nav>
 
-                    <div class="mobile-nav-footer">
-                        <div class="primary-btn mobile-nav-cta">
-                            <a class="button button-primary" href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>" data-mobile-nav-link>Let's Talk</a>
-                        </div>
+                <div class="mobile-nav-socials" aria-label="Social links">
+                    <a href="https://github.com/ddnayanajith" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/ddnayanajith/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://www.instagram.com/dami._winchester/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://wa.me/94715294871" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+
+                <div class="mobile-nav-footer">
+                    <div class="primary-btn mobile-nav-cta">
+                        <a class="button button-primary" href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>" data-mobile-nav-link>Let's Talk</a>
                     </div>
                 </div>
             </div>
-        </header>
+        </div>
 
         <main class="project-page">
             <div class="container">

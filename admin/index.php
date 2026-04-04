@@ -45,13 +45,16 @@ $success = flash('success');
             </article>
 
             <article class="admin-panel">
-                <h2>Account Ready</h2>
-                <p>Your admin authentication is working. The first admin account can now log in and access protected pages.</p>
+                <h2>Testimonials</h2>
+                <p>Manage client reviews, source links, ratings, publish status, and profile icons for the homepage slider.</p>
+                <div class="admin-panel-actions">
+                    <a class="admin-link" href="<?php echo htmlspecialchars(appUrl('/admin/testimonials/index.php')); ?>">Manage Testimonials</a>
+                </div>
             </article>
 
             <article class="admin-panel">
-                <h2>Next Step</h2>
-                <p>The frontend can now be connected to project records so uploaded items appear automatically in the portfolio slider.</p>
+                <h2>Account Ready</h2>
+                <p>Your admin authentication is working. You can now manage projects and testimonials from protected pages.</p>
             </article>
         </section>
     </main>

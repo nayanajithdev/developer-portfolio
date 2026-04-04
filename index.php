@@ -33,6 +33,45 @@ $contactInquiryTypes = [
     'other' => 'Other',
 ];
 
+$testimonials = [
+    [
+        'stars' => 5.0,
+        'source_text' => 'Fiverr',
+        'source_link' => 'https://www.fiverr.com/dami871',
+        'review_text' => 'Fast, efficient, and easy to recommend. The delivery process felt clear and dependable from start to finish.',
+        'profile_icon_path' => null,
+        'client_name' => 'Fiverr Client',
+        'client_location' => 'France',
+    ],
+    [
+        'stars' => 5.0,
+        'source_text' => 'Fiverr',
+        'source_link' => 'https://www.fiverr.com/dami871',
+        'review_text' => 'Strong attention to detail, efficient delivery, and clear communication throughout the project.',
+        'profile_icon_path' => null,
+        'client_name' => 'Fiverr Client',
+        'client_location' => 'United Kingdom',
+    ],
+    [
+        'stars' => 5.0,
+        'source_text' => 'Fiverr',
+        'source_link' => 'https://www.fiverr.com/dami871',
+        'review_text' => 'A highly recommended web developer with reliable delivery and a smooth working experience.',
+        'profile_icon_path' => null,
+        'client_name' => 'Fiverr Client',
+        'client_location' => 'Bulgaria',
+    ],
+    [
+        'stars' => 5.0,
+        'source_text' => 'Fiverr',
+        'source_link' => 'https://www.fiverr.com/dami871',
+        'review_text' => 'Everything was set up clearly, with thorough explanations that made the process easy to follow.',
+        'profile_icon_path' => null,
+        'client_name' => 'Fiverr Client',
+        'client_location' => 'United States',
+    ],
+];
+
 function contactCsrfToken(): string
 {
     if (!isset($_SESSION['contact_csrf_token']) || !is_string($_SESSION['contact_csrf_token'])) {
@@ -108,6 +147,57 @@ function projectTypeList(?string $projectType): array
     return array_values(array_unique($parts));
 }
 
+function testimonialRatingDisplay(float $rating): string
+{
+    return rtrim(rtrim(number_format($rating, 1), '0'), '.');
+}
+
+function testimonialStarFillPercentages(float $rating): array
+{
+    $fills = [];
+
+    for ($star = 0; $star < 5; $star++) {
+        $fill = max(0, min(1, $rating - $star));
+        $fills[] = (int) round($fill * 100);
+    }
+
+    return $fills;
+}
+
+function testimonialAvatarLetter(string $name): string
+{
+    $name = trim($name);
+
+    if ($name === '') {
+        return 'C';
+    }
+
+    return mb_strtoupper(mb_substr($name, 0, 1));
+}
+
+function testimonialSummaryData(array $testimonials): array
+{
+    $count = count($testimonials);
+    $average = $count > 0
+        ? round(array_sum(array_map(static fn(array $testimonial): float => (float) ($testimonial['stars'] ?? 0), $testimonials)) / $count, 1)
+        : 0.0;
+
+    $sourceTexts = array_values(array_unique(array_filter(array_map(static fn(array $testimonial): string => trim((string) ($testimonial['source_text'] ?? '')), $testimonials))));
+    $sourceLinks = array_values(array_unique(array_filter(array_map(static fn(array $testimonial): string => trim((string) ($testimonial['source_link'] ?? '')), $testimonials))));
+    $hasSingleSource = count($sourceTexts) === 1 && count($sourceLinks) === 1;
+
+    return [
+        'average' => testimonialRatingDisplay($average),
+        'count' => $count,
+        'label' => $hasSingleSource ? ($sourceTexts[0] . ' Rating') : 'Client Rating',
+        'description' => $hasSingleSource
+            ? sprintf('Based on %d public %s review%s.', $count, $sourceTexts[0], $count === 1 ? '' : 's')
+            : sprintf('Based on %d published client review%s.', $count, $count === 1 ? '' : 's'),
+        'source_text' => $hasSingleSource ? $sourceTexts[0] : null,
+        'source_link' => $hasSingleSource ? $sourceLinks[0] : null,
+    ];
+}
+
 $portfolioItems = [
     [
         'tag' => 'WordPress',
@@ -181,10 +271,38 @@ if (is_file(__DIR__ . '/config/database.php')) {
                 $databaseProjects
             );
         }
+
+        $testimonialStatement = database()->query(
+            'SELECT stars, source_text, source_link, review_text, profile_icon_path, client_name, client_location
+             FROM testimonials
+             WHERE is_published = 1
+             ORDER BY sort_order ASC, id DESC'
+        );
+
+        $databaseTestimonials = $testimonialStatement->fetchAll();
+
+        if (is_array($databaseTestimonials) && $databaseTestimonials !== []) {
+            $testimonials = array_map(
+                static function (array $testimonial): array {
+                    return [
+                        'stars' => (float) ($testimonial['stars'] ?? 5),
+                        'source_text' => (string) ($testimonial['source_text'] ?? ''),
+                        'source_link' => (string) ($testimonial['source_link'] ?? ''),
+                        'review_text' => (string) ($testimonial['review_text'] ?? ''),
+                        'profile_icon_path' => $testimonial['profile_icon_path'] ?? null,
+                        'client_name' => (string) ($testimonial['client_name'] ?? ''),
+                        'client_location' => (string) ($testimonial['client_location'] ?? ''),
+                    ];
+                },
+                $databaseTestimonials
+            );
+        }
     } catch (\Throwable $exception) {
         // Keep the static fallback content if the database is unavailable.
     }
 }
+
+$testimonialSummary = testimonialSummaryData($testimonials);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['form_type'] ?? '') === 'contact_inquiry') {
     $contactFormData = [
@@ -303,6 +421,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                     <a href="#home">Home</a>
                     <a href="#projects">Projects</a>
                     <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
                 </nav>
 
                 <div class="header-actions">
@@ -326,25 +445,33 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                     </span>
                 </button>
             </div>
+        </header>
 
-            <div class="mobile-nav-panel" id="mobile-nav-panel" data-mobile-nav-panel hidden>
-                <div class="mobile-nav-backdrop" data-mobile-nav-close></div>
+        <div class="mobile-nav-panel" id="mobile-nav-panel" data-mobile-nav-panel hidden>
+            <div class="mobile-nav-backdrop" data-mobile-nav-close></div>
 
-                <div class="mobile-nav-sheet">
-                    <nav class="mobile-nav-links" aria-label="Mobile">
-                        <a href="#home" data-mobile-nav-link>Home</a>
-                        <a href="#projects" data-mobile-nav-link>Projects</a>
-                        <a href="#about" data-mobile-nav-link>About</a>
-                    </nav>
+            <div class="mobile-nav-sheet">
+                <nav class="mobile-nav-links" aria-label="Mobile">
+                    <a href="#home" data-mobile-nav-link>Home</a>
+                    <a href="#projects" data-mobile-nav-link>Projects</a>
+                    <a href="#about" data-mobile-nav-link>About</a>
+                    <a href="#contact" data-mobile-nav-link>Contact</a>
+                </nav>
 
-                    <div class="mobile-nav-footer">
-                        <div class="primary-btn mobile-nav-cta">
-                            <a class="button button-primary" href="#contact" data-mobile-nav-link>Let's Talk</a>
-                        </div>
+                <div class="mobile-nav-socials" aria-label="Social links">
+                    <a href="https://github.com/ddnayanajith" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/ddnayanajith/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://www.instagram.com/dami._winchester/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://wa.me/94715294871" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+
+                <div class="mobile-nav-footer">
+                    <div class="primary-btn mobile-nav-cta">
+                        <a class="button button-primary" href="#contact" data-mobile-nav-link>Let's Talk</a>
                     </div>
                 </div>
             </div>
-        </header>
+        </div>
 
         <main>
             <section class="hero-section" id="home">
@@ -473,6 +600,147 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                     </div>
                 </div>
             </section>
+
+            <section class="testimonials-section" id="reviews">
+                <div class="container">
+                    <div class="testimonials-header">
+                        <div class="testimonials-heading">
+                            <p class="section-label">Testimonials</p>
+                            <h2>What clients have said about working with me.</h2>
+                        </div>
+
+                        <div class="testimonials-summary">
+                            <div class="testimonials-summary-score">
+                                <strong><?php echo htmlspecialchars($testimonialSummary['average']); ?></strong>
+                                <span><?php echo htmlspecialchars((string) $testimonialSummary['label']); ?></span>
+                            </div>
+                            <p><?php echo htmlspecialchars((string) $testimonialSummary['description']); ?></p>
+                            <?php if (!empty($testimonialSummary['source_link']) && !empty($testimonialSummary['source_text'])): ?>
+                                <a class="testimonials-source-link" href="<?php echo htmlspecialchars((string) $testimonialSummary['source_link']); ?>" target="_blank" rel="noopener">
+                                    <span>View <?php echo htmlspecialchars((string) $testimonialSummary['source_text']); ?> Reviews</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 7h10v10"></path>
+                                        <path d="M7 17 17 7"></path>
+                                    </svg>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <div class="testimonials-slider" data-testimonials-slider>
+                        <div class="testimonials-slider-frame">
+                            <div class="testimonials-track" data-testimonials-track>
+                                <?php foreach ($testimonials as $testimonial): ?>
+                                    <article
+                                        class="testimonial-slide"
+                                        data-testimonial-slide
+                                        data-review-text="<?php echo htmlspecialchars((string) $testimonial['review_text']); ?>"
+                                        data-review-name="<?php echo htmlspecialchars((string) $testimonial['client_name']); ?>"
+                                        data-review-location="<?php echo htmlspecialchars((string) $testimonial['client_location']); ?>"
+                                        data-review-stars="<?php echo htmlspecialchars(testimonialRatingDisplay((float) $testimonial['stars'])); ?>"
+                                        data-review-source-text="<?php echo htmlspecialchars((string) $testimonial['source_text']); ?>"
+                                        data-review-source-link="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>"
+                                        data-review-avatar-letter="<?php echo htmlspecialchars(testimonialAvatarLetter((string) $testimonial['client_name'])); ?>"
+                                        data-review-avatar-image="<?php echo htmlspecialchars((string) ($testimonial['profile_icon_path'] ?? '')); ?>"
+                                    >
+                                        <div class="testimonial-card">
+                                            <div class="testimonial-top">
+                                                <div class="testimonial-stars" aria-label="<?php echo htmlspecialchars(testimonialRatingDisplay((float) $testimonial['stars'])); ?> out of 5 stars">
+                                                    <?php foreach (testimonialStarFillPercentages((float) $testimonial['stars']) as $fill): ?>
+                                                        <span class="testimonial-star" aria-hidden="true">
+                                                            <svg class="testimonial-star-base" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                                <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                                                            </svg>
+                                                            <span class="testimonial-star-fill" style="width: <?php echo $fill; ?>%;">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                                    <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                                                                </svg>
+                                                            </span>
+                                                        </span>
+                                                    <?php endforeach; ?>
+                                                </div>
+                                                <a class="testimonial-source-link-inline" href="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>" target="_blank" rel="noopener">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                                    </svg>
+                                                    <span><?php echo htmlspecialchars((string) $testimonial['source_text']); ?></span>
+                                                </a>
+                                            </div>
+                                            <p class="testimonial-quote"><?php echo htmlspecialchars((string) $testimonial['review_text']); ?></p>
+                                            <div class="testimonial-meta">
+                                                <div class="testimonial-avatar">
+                                                    <?php if (!empty($testimonial['profile_icon_path'])): ?>
+                                                        <img src="<?php echo htmlspecialchars(ltrim((string) $testimonial['profile_icon_path'], '/')); ?>" alt="<?php echo htmlspecialchars((string) $testimonial['client_name']); ?>">
+                                                    <?php else: ?>
+                                                        <span aria-hidden="true"><?php echo htmlspecialchars(testimonialAvatarLetter((string) $testimonial['client_name'])); ?></span>
+                                                    <?php endif; ?>
+                                                </div>
+                                                <div class="testimonial-meta-copy">
+                                                    <span class="testimonial-client-name"><?php echo htmlspecialchars((string) $testimonial['client_name']); ?></span>
+                                                    <span class="testimonial-country"><?php echo htmlspecialchars((string) $testimonial['client_location']); ?></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+
+                        <div class="testimonials-controls">
+                            <button class="portfolio-nav" type="button" data-testimonials-prev aria-label="Previous testimonial">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                            </button>
+                            <button class="portfolio-nav portfolio-nav-next" type="button" data-testimonials-next aria-label="Next testimonial">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="review-modal" data-review-modal hidden>
+                <div class="review-modal-backdrop" data-review-close></div>
+
+                <div class="review-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+                    <button class="review-modal-close" type="button" aria-label="Close review" data-review-close>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 6 6 18"></path>
+                            <path d="m6 6 12 12"></path>
+                        </svg>
+                    </button>
+
+                    <article class="testimonial-card review-modal-card">
+                        <div class="testimonial-top">
+                            <div class="testimonial-stars" data-review-modal-stars aria-label="5 out of 5 stars"></div>
+                            <a class="testimonial-source-link-inline" href="#" target="_blank" rel="noopener" data-review-modal-source>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                                <span data-review-modal-source-label>Source</span>
+                            </a>
+                        </div>
+
+                        <p class="testimonial-quote review-modal-quote" data-review-modal-text></p>
+
+                        <div class="testimonial-meta">
+                            <div class="testimonial-avatar" data-review-modal-avatar>
+                                <span aria-hidden="true" data-review-modal-avatar-letter>F</span>
+                            </div>
+                            <div class="testimonial-meta-copy">
+                                <span class="testimonial-client-name" id="review-modal-title" data-review-modal-name>Client Name</span>
+                                <span class="testimonial-country" data-review-modal-location>Location</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
             <section class="contact-section" id="contact">
                 <div class="container">
                     <div class="contact-layout">
@@ -618,10 +886,34 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
 
                     <div class="footer-column">
                         <span class="footer-title">Connect</span>
-                        <a href="tel:0715294871">071 529 4871</a>
-                        <a href="https://wa.me/94715294871" target="_blank" rel="noopener">WhatsApp</a>
-                        <a href="https://www.linkedin.com/in/ddnayanajith/" target="_blank" rel="noopener">LinkedIn</a>
-                        <a href="https://www.instagram.com/dami._winchester/" target="_blank" rel="noopener">Instagram</a>
+                        <a class="footer-external-link" href="https://github.com/ddnayanajith" target="_blank" rel="noopener">
+                            <span>GitHub</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
+                        <a class="footer-external-link" href="https://wa.me/94715294871" target="_blank" rel="noopener">
+                            <span>WhatsApp</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
+                        <a class="footer-external-link" href="https://www.linkedin.com/in/ddnayanajith/" target="_blank" rel="noopener">
+                            <span>LinkedIn</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
+                        <a class="footer-external-link" href="https://www.instagram.com/dami._winchester/" target="_blank" rel="noopener">
+                            <span>Instagram</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
                     </div>
                 </div>
             </div>

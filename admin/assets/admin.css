@@ -75,7 +75,8 @@ a {
     color: var(--text);
 }
 
-.admin-field input {
+.admin-field input,
+.admin-field select {
     width: 100%;
     min-height: 50px;
     padding: 0 14px;
@@ -84,6 +85,15 @@ a {
     background: var(--panel);
     color: var(--text);
     font: inherit;
+}
+
+.admin-field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.72) 50%), linear-gradient(135deg, rgba(255, 255, 255, 0.72) 50%, transparent 50%);
+    background-position: calc(100% - 20px) calc(50% - 3px), calc(100% - 14px) calc(50% - 3px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 40px;
 }
 
 .admin-field input[type='file'] {
@@ -117,7 +127,8 @@ a {
     cursor: pointer;
 }
 
-.admin-field input:focus {
+.admin-field input:focus,
+.admin-field select:focus {
     outline: 0;
     border-color: rgba(255, 255, 255, 0.18);
 }
@@ -408,6 +419,10 @@ a {
     color: var(--muted);
 }
 
+.admin-inline-checkbox {
+    margin-top: 10px;
+}
+
 .admin-checkbox input {
     width: 18px;
     height: 18px;
@@ -432,6 +447,16 @@ a {
     display: block;
     width: 100%;
     height: auto;
+}
+
+.admin-image-preview-avatar {
+    width: 96px;
+    border-radius: 999px;
+}
+
+.admin-image-preview-avatar img {
+    aspect-ratio: 1;
+    object-fit: cover;
 }
 
 .admin-table-wrap {
@@ -504,6 +529,12 @@ a {
     object-fit: cover;
     background: #0d0d10;
     border: 1px solid var(--line);
+}
+
+.admin-thumb-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
 }
 
 .admin-thumb-placeholder {

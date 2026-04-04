@@ -6,6 +6,8 @@
 
 /uploads/projects/*
 !/uploads/projects/.gitkeep
+/uploads/testimonials/*
+!/uploads/testimonials/.gitkeep
 
 /temp_ref_*.html
 /temp_ref_*.css
