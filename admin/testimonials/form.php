@@ -49,13 +49,13 @@ $selectedStars = rtrim(rtrim(number_format((float) $testimonial['stars'], 1), '0
 
         <div class="admin-field">
             <label for="source_text">Source Text</label>
-            <input id="source_text" type="text" name="source_text" value="<?php echo htmlspecialchars((string) $testimonial['source_text']); ?>" placeholder="Fiverr" required>
+            <input id="source_text" type="text" name="source_text" value="<?php echo htmlspecialchars((string) $testimonial['source_text']); ?>" placeholder="Fiverr">
             <?php if (isset($errors['source_text'])): ?><small class="admin-field-error"><?php echo htmlspecialchars($errors['source_text']); ?></small><?php endif; ?>
         </div>
 
         <div class="admin-field">
             <label for="source_link">Source Link</label>
-            <input id="source_link" type="text" name="source_link" value="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>" placeholder="fiverr.com/dami871" required>
+            <input id="source_link" type="text" name="source_link" value="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>" placeholder="fiverr.com/dami871">
             <small class="admin-field-note">You can enter a full URL or just the domain. `https://` will be added automatically.</small>
             <?php if (isset($errors['source_link'])): ?><small class="admin-field-error"><?php echo htmlspecialchars($errors['source_link']); ?></small><?php endif; ?>
         </div>

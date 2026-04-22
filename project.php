@@ -21,6 +21,7 @@ function technologyColorClass(string $technology): string
 
     return match ($normalized) {
         'wordpress' => 'tech-pill--wordpress',
+        'elementor' => 'tech-pill--elementor',
         'php' => 'tech-pill--php',
         'html', 'htm' => 'tech-pill--html',
         'css' => 'tech-pill--css',
@@ -69,7 +70,7 @@ $siteDescription = $project !== null && trim((string) ($project['summary'] ?? ''
     <meta name="description" content="<?php echo htmlspecialchars($siteDescription); ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.21/dist/lenis.css">
     <link rel="stylesheet" href="<?php echo htmlspecialchars(projectAppUrl('assets/css/style.css')); ?>">
 </head>
@@ -232,6 +233,61 @@ $siteDescription = $project !== null && trim((string) ($project['summary'] ?? ''
                 <?php endif; ?>
             </div>
         </main>
+
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <div class="footer-brand">
+                    <img class="footer-logo" src="<?php echo htmlspecialchars(projectAppUrl('assets/images/logo.png')); ?>" alt="D. Nayanajith logo">
+                    <p>WordPress and eCommerce developer building reliable digital experiences for businesses.</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <span class="footer-title">Navigation</span>
+                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#home')); ?>">Home</a>
+                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#projects')); ?>">Projects</a>
+                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#about')); ?>">About</a>
+                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>">Contact</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <span class="footer-title">Connect</span>
+                        <a class="footer-external-link" href="https://github.com/ddnayanajith" target="_blank" rel="noopener">
+                            <span>GitHub</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
+                        <a class="footer-external-link" href="https://wa.me/94715294871" target="_blank" rel="noopener">
+                            <span>WhatsApp</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
+                        <a class="footer-external-link" href="https://www.linkedin.com/in/ddnayanajith/" target="_blank" rel="noopener">
+                            <span>LinkedIn</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
+                        <a class="footer-external-link" href="https://www.instagram.com/dami._winchester/" target="_blank" rel="noopener">
+                            <span>Instagram</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container footer-bottom">
+                <p>&copy; <?php echo date('Y'); ?> D. Nayanajith. All rights reserved.</p>
+            </div>
+        </footer>
     </div>
     <script src="https://unpkg.com/lenis@1.3.21/dist/lenis.min.js"></script>
     <script src="<?php echo htmlspecialchars(projectAppUrl('assets/js/main.js')); ?>"></script>

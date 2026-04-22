@@ -19,7 +19,7 @@ $testimonials = allTestimonials();
     <title>Manage Testimonials</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo htmlspecialchars(appUrl('/admin/assets/admin.css')); ?>">
     <script src="<?php echo htmlspecialchars(appUrl('/admin/assets/admin.js')); ?>" defer></script>
 </head>
@@ -88,9 +88,13 @@ $testimonials = allTestimonials();
                                     </td>
                                     <td><?php echo htmlspecialchars(rtrim(rtrim(number_format((float) $testimonial['stars'], 1), '0'), '.')); ?></td>
                                     <td>
-                                        <a href="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>" target="_blank" rel="noopener">
-                                            <?php echo htmlspecialchars((string) $testimonial['source_text']); ?>
-                                        </a>
+                                        <?php if (!empty($testimonial['source_link'])): ?>
+                                            <a href="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>" target="_blank" rel="noopener">
+                                                <?php echo htmlspecialchars((string) ($testimonial['source_text'] !== '' ? $testimonial['source_text'] : 'Source')); ?>
+                                            </a>
+                                        <?php else: ?>
+                                            <span class="admin-muted">No source</span>
+                                        <?php endif; ?>
                                     </td>
                                     <td>
                                         <div class="admin-statuses">
@@ -110,7 +114,9 @@ $testimonials = allTestimonials();
                                             </button>
 
                                             <div class="admin-actions-list" id="testimonial-actions-<?php echo (int) $testimonial['id']; ?>" hidden>
-                                                <a class="admin-actions-item" href="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>" target="_blank" rel="noopener">View Source</a>
+                                                <?php if (!empty($testimonial['source_link'])): ?>
+                                                    <a class="admin-actions-item" href="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>" target="_blank" rel="noopener">View Source</a>
+                                                <?php endif; ?>
                                                 <a class="admin-actions-item" href="<?php echo htmlspecialchars(appUrl('/admin/testimonials/edit.php?id=' . (int) $testimonial['id'])); ?>">Edit</a>
                                                 <form class="admin-actions-form" method="post" action="<?php echo htmlspecialchars(appUrl('/admin/testimonials/delete.php')); ?>" onsubmit="return confirm('Delete this testimonial?');">
                                                     <input type="hidden" name="_csrf" value="<?php echo htmlspecialchars(csrfToken()); ?>">

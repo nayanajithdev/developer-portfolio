@@ -175,29 +175,6 @@ function testimonialAvatarLetter(string $name): string
     return mb_strtoupper(mb_substr($name, 0, 1));
 }
 
-function testimonialSummaryData(array $testimonials): array
-{
-    $count = count($testimonials);
-    $average = $count > 0
-        ? round(array_sum(array_map(static fn(array $testimonial): float => (float) ($testimonial['stars'] ?? 0), $testimonials)) / $count, 1)
-        : 0.0;
-
-    $sourceTexts = array_values(array_unique(array_filter(array_map(static fn(array $testimonial): string => trim((string) ($testimonial['source_text'] ?? '')), $testimonials))));
-    $sourceLinks = array_values(array_unique(array_filter(array_map(static fn(array $testimonial): string => trim((string) ($testimonial['source_link'] ?? '')), $testimonials))));
-    $hasSingleSource = count($sourceTexts) === 1 && count($sourceLinks) === 1;
-
-    return [
-        'average' => testimonialRatingDisplay($average),
-        'count' => $count,
-        'label' => $hasSingleSource ? ($sourceTexts[0] . ' Rating') : 'Client Rating',
-        'description' => $hasSingleSource
-            ? sprintf('Based on %d public %s review%s.', $count, $sourceTexts[0], $count === 1 ? '' : 's')
-            : sprintf('Based on %d published client review%s.', $count, $count === 1 ? '' : 's'),
-        'source_text' => $hasSingleSource ? $sourceTexts[0] : null,
-        'source_link' => $hasSingleSource ? $sourceLinks[0] : null,
-    ];
-}
-
 $portfolioItems = [
     [
         'tag' => 'WordPress',
@@ -302,8 +279,6 @@ if (is_file(__DIR__ . '/config/database.php')) {
     }
 }
 
-$testimonialSummary = testimonialSummaryData($testimonials);
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['form_type'] ?? '') === 'contact_inquiry') {
     $contactFormData = [
         'name' => trim((string) ($_POST['name'] ?? '')),
@@ -403,7 +378,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.21/dist/lenis.css">
@@ -477,7 +452,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
             <section class="hero-section" id="home">
                 <div class="container hero-centered">
                     <div class="hero-content">
-                        <h1>Turning Ideas Into Reliable Digital Experiences</h1>
+                        <h1>Turning Ideas Into Practical & Reliable Digital Solutions</h1>
 
                         <p class="hero-text">
                             I help businesses establish a strong and professional online presence with websites
@@ -496,84 +471,51 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                 </div>
             </section>
 
-            <section class="portfolio-section" id="projects">
+            <section class="portfolio-grid-section" id="projects" aria-labelledby="portfolio-grid-title">
                 <div class="container">
-                    <div class="portfolio-header">
-                        <div class="portfolio-heading">
+                    <div class="portfolio-grid-header">
+                        <div>
                             <p class="section-label">Portfolio</p>
-                            <h2>Selected work built for <br>real business goals.</h2>
+                            <h2 id="portfolio-grid-title">Selected work built for <br>real business goals.</h2>
                         </div>
 
-                        <p class="portfolio-intro">
-                            A few examples of the kinds of websites, stores, and focused pages I can build and refine.
-                        </p>
+                        <a class="portfolio-grid-more" href="https://github.com/ddnayanajith" target="_blank" rel="noopener">
+                            <span>See More Works</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 7h10v10"></path>
+                                <path d="M7 17 17 7"></path>
+                            </svg>
+                        </a>
                     </div>
 
-                    <div class="portfolio-slider" data-portfolio-slider>
-                        <div class="portfolio-slider-frame">
-                            <div class="portfolio-track" data-portfolio-track>
-                                <?php foreach ($portfolioItems as $index => $item): ?>
-                                    <article class="portfolio-slide" data-portfolio-slide>
-                                        <div class="portfolio-card">
-                                            <div class="portfolio-media">
-                                                <?php if (!empty($item['image_path'])): ?>
-                                                    <a class="portfolio-image-link" href="<?php echo htmlspecialchars('projects/' . (string) $item['slug']); ?>">
-                                                        <div class="portfolio-image">
-                                                            <img
-                                                                src="<?php echo htmlspecialchars((string) $item['image_path']); ?>"
-                                                                alt="<?php echo htmlspecialchars((string) $item['image_alt']); ?>"
-                                                            >
-                                                        </div>
-                                                    </a>
-                                                <?php else: ?>
-                                                    <a class="portfolio-image-link" href="<?php echo htmlspecialchars('projects/' . (string) $item['slug']); ?>">
-                                                        <div class="portfolio-image portfolio-image-<?php echo $index + 1; ?>"></div>
-                                                    </a>
+                    <div class="portfolio-grid-list">
+                        <?php foreach (array_slice($portfolioItems, 0, 4) as $index => $item): ?>
+                            <article class="portfolio-grid-item">
+                                <a class="portfolio-grid-card" href="<?php echo htmlspecialchars('projects/' . (string) $item['slug']); ?>">
+                                    <div class="portfolio-grid-image portfolio-image-<?php echo $index + 1; ?>">
+                                        <?php if (!empty($item['image_path'])): ?>
+                                            <img
+                                                src="<?php echo htmlspecialchars((string) $item['image_path']); ?>"
+                                                alt="<?php echo htmlspecialchars((string) $item['image_alt']); ?>"
+                                            >
+                                        <?php endif; ?>
+                                    </div>
+
+                                    <div class="portfolio-grid-content">
+                                        <span class="portfolio-grid-tag">
+                                            <?php foreach (projectTypeList((string) $item['tag']) as $typeIndex => $type): ?>
+                                                <?php if ($typeIndex > 0): ?>
+                                                    <span class="type-separator" aria-hidden="true">&bull;</span>
                                                 <?php endif; ?>
-                                            </div>
+                                                <span><?php echo htmlspecialchars($type); ?></span>
+                                            <?php endforeach; ?>
+                                        </span>
 
-                                            <div class="portfolio-details">
-                                                <div class="portfolio-details-top">
-                                                    <span class="portfolio-tag">
-                                                        <?php foreach (projectTypeList((string) $item['tag']) as $typeIndex => $type): ?>
-                                                            <?php if ($typeIndex > 0): ?>
-                                                                <span class="type-separator" aria-hidden="true">•</span>
-                                                            <?php endif; ?>
-                                                            <span><?php echo htmlspecialchars($type); ?></span>
-                                                        <?php endforeach; ?>
-                                                    </span>
-                                                    <h3><?php echo htmlspecialchars($item['title']); ?></h3>
-                                                    <a class="portfolio-project-link" href="<?php echo htmlspecialchars('projects/' . (string) $item['slug']); ?>">
-                                                        <span>View Project</span>
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                            <path d="M7 7h10v10"></path>
-                                                            <path d="M7 17 17 7"></path>
-                                                        </svg>
-                                                    </a>
-                                                </div>
-
-                                                <div class="portfolio-details-bottom">
-                                                    <p><?php echo htmlspecialchars($item['summary']); ?></p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </article>
-                                <?php endforeach; ?>
-                            </div>
-                        </div>
-
-                        <div class="portfolio-controls">
-                            <button class="portfolio-nav" type="button" data-portfolio-prev aria-label="Previous project">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m15 18-6-6 6-6"></path>
-                                </svg>
-                            </button>
-                            <button class="portfolio-nav portfolio-nav-next" type="button" data-portfolio-next aria-label="Next project">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m15 18-6-6 6-6"></path>
-                                </svg>
-                            </button>
-                        </div>
+                                        <h3><?php echo htmlspecialchars($item['title']); ?></h3>
+                                    </div>
+                                </a>
+                            </article>
+                        <?php endforeach; ?>
                     </div>
                 </div>
             </section>
@@ -604,27 +546,8 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
             <section class="testimonials-section" id="reviews">
                 <div class="container">
                     <div class="testimonials-header">
-                        <div class="testimonials-heading">
-                            <p class="section-label">Testimonials</p>
-                            <h2>What clients have said about working with me.</h2>
-                        </div>
-
-                        <div class="testimonials-summary">
-                            <div class="testimonials-summary-score">
-                                <strong><?php echo htmlspecialchars($testimonialSummary['average']); ?></strong>
-                                <span><?php echo htmlspecialchars((string) $testimonialSummary['label']); ?></span>
-                            </div>
-                            <p><?php echo htmlspecialchars((string) $testimonialSummary['description']); ?></p>
-                            <?php if (!empty($testimonialSummary['source_link']) && !empty($testimonialSummary['source_text'])): ?>
-                                <a class="testimonials-source-link" href="<?php echo htmlspecialchars((string) $testimonialSummary['source_link']); ?>" target="_blank" rel="noopener">
-                                    <span>View <?php echo htmlspecialchars((string) $testimonialSummary['source_text']); ?> Reviews</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M7 7h10v10"></path>
-                                        <path d="M7 17 17 7"></path>
-                                    </svg>
-                                </a>
-                            <?php endif; ?>
-                        </div>
+                        <p class="section-label">Testimonials</p>
+                        <h2>What clients have said about working with me.</h2>
                     </div>
 
                     <div class="testimonials-slider" data-testimonials-slider>
@@ -644,30 +567,34 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                                         data-review-avatar-image="<?php echo htmlspecialchars((string) ($testimonial['profile_icon_path'] ?? '')); ?>"
                                     >
                                         <div class="testimonial-card">
-                                            <div class="testimonial-top">
-                                                <div class="testimonial-stars" aria-label="<?php echo htmlspecialchars(testimonialRatingDisplay((float) $testimonial['stars'])); ?> out of 5 stars">
-                                                    <?php foreach (testimonialStarFillPercentages((float) $testimonial['stars']) as $fill): ?>
-                                                        <span class="testimonial-star" aria-hidden="true">
-                                                            <svg class="testimonial-star-base" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                                <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
-                                                            </svg>
-                                                            <span class="testimonial-star-fill" style="width: <?php echo $fill; ?>%;">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <div class="testimonial-body">
+                                                <div class="testimonial-top">
+                                                    <div class="testimonial-stars" aria-label="<?php echo htmlspecialchars(testimonialRatingDisplay((float) $testimonial['stars'])); ?> out of 5 stars">
+                                                        <?php foreach (testimonialStarFillPercentages((float) $testimonial['stars']) as $fill): ?>
+                                                            <span class="testimonial-star" aria-hidden="true">
+                                                                <svg class="testimonial-star-base" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                                                     <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
                                                                 </svg>
+                                                                <span class="testimonial-star-fill" style="width: <?php echo $fill; ?>%;">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                                                                    </svg>
+                                                                </span>
                                                             </span>
-                                                        </span>
-                                                    <?php endforeach; ?>
+                                                        <?php endforeach; ?>
+                                                    </div>
+                                                    <?php if (!empty($testimonial['source_link'])): ?>
+                                                        <a class="testimonial-source-link-inline" href="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>" target="_blank" rel="noopener">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                                            </svg>
+                                                            <span><?php echo htmlspecialchars((string) ($testimonial['source_text'] !== '' ? $testimonial['source_text'] : 'Source')); ?></span>
+                                                        </a>
+                                                    <?php endif; ?>
                                                 </div>
-                                                <a class="testimonial-source-link-inline" href="<?php echo htmlspecialchars((string) $testimonial['source_link']); ?>" target="_blank" rel="noopener">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                                                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                                                    </svg>
-                                                    <span><?php echo htmlspecialchars((string) $testimonial['source_text']); ?></span>
-                                                </a>
+                                                <p class="testimonial-quote"><?php echo htmlspecialchars((string) $testimonial['review_text']); ?></p>
                                             </div>
-                                            <p class="testimonial-quote"><?php echo htmlspecialchars((string) $testimonial['review_text']); ?></p>
                                             <div class="testimonial-meta">
                                                 <div class="testimonial-avatar">
                                                     <?php if (!empty($testimonial['profile_icon_path'])): ?>
@@ -686,19 +613,6 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                                 <?php endforeach; ?>
                             </div>
                         </div>
-
-                        <div class="testimonials-controls">
-                            <button class="portfolio-nav" type="button" data-testimonials-prev aria-label="Previous testimonial">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m15 18-6-6 6-6"></path>
-                                </svg>
-                            </button>
-                            <button class="portfolio-nav portfolio-nav-next" type="button" data-testimonials-next aria-label="Next testimonial">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="m15 18-6-6 6-6"></path>
-                                </svg>
-                            </button>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -715,18 +629,20 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                     </button>
 
                     <article class="testimonial-card review-modal-card">
-                        <div class="testimonial-top">
-                            <div class="testimonial-stars" data-review-modal-stars aria-label="5 out of 5 stars"></div>
-                            <a class="testimonial-source-link-inline" href="#" target="_blank" rel="noopener" data-review-modal-source>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                                </svg>
-                                <span data-review-modal-source-label>Source</span>
-                            </a>
-                        </div>
+                        <div class="testimonial-body">
+                            <div class="testimonial-top">
+                                <div class="testimonial-stars" data-review-modal-stars aria-label="5 out of 5 stars"></div>
+                                <a class="testimonial-source-link-inline" href="#" target="_blank" rel="noopener" data-review-modal-source>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                    </svg>
+                                    <span data-review-modal-source-label>Source</span>
+                                </a>
+                            </div>
 
-                        <p class="testimonial-quote review-modal-quote" data-review-modal-text></p>
+                            <p class="testimonial-quote review-modal-quote" data-review-modal-text></p>
+                        </div>
 
                         <div class="testimonial-meta">
                             <div class="testimonial-avatar" data-review-modal-avatar>

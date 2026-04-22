@@ -112,13 +112,7 @@ function validateTestimonialInput(array $input, ?array $file = null): array
         $errors['stars'] = 'Select a valid star rating.';
     }
 
-    if ($data['source_text'] === '') {
-        $errors['source_text'] = 'Source text is required.';
-    }
-
-    if ($data['source_link'] === '') {
-        $errors['source_link'] = 'Source link is required.';
-    } elseif (filter_var($data['source_link'], FILTER_VALIDATE_URL) === false) {
+    if ($data['source_link'] !== '' && filter_var($data['source_link'], FILTER_VALIDATE_URL) === false) {
         $errors['source_link'] = 'Enter a valid source link.';
     }
 

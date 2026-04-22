@@ -21,7 +21,7 @@ body {
     min-height: 100vh;
     background: linear-gradient(180deg, #09090b 0%, #111116 100%);
     color: var(--text);
-    font-family: 'Geist', sans-serif;
+    font-family: 'Manrope', sans-serif;
 }
 
 a {
@@ -700,4 +700,8 @@ a {
     font-family: Consolas, monospace;
     color: #d7d7dc;
     font-size: 13px;
+}
+
+.admin-muted {
+    color: var(--muted);
 }
