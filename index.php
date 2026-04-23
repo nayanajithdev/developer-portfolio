@@ -476,7 +476,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                     <div class="portfolio-grid-header">
                         <div>
                             <p class="section-label">Portfolio</p>
-                            <h2 id="portfolio-grid-title">Selected work built for <br>real business goals.</h2>
+                            <h2 id="portfolio-grid-title">Selected work built for <br>real business goals</h2>
                         </div>
 
                         <a class="portfolio-grid-more" href="https://github.com/ddnayanajith" target="_blank" rel="noopener">
@@ -524,21 +524,55 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                 <div class="container about-grid">
                     <div class="about-copy">
                         <p class="section-label">About Me</p>
-                        <h2>I’m <span class="about-highlight about-highlight-blue">Damitha Nayanajith</span>, working with businesses to improve their digital presence.</h2>
-                        <p class="about-text">
-                            I work on building new platforms, improving existing systems, and managing ongoing
-                            updates to keep everything running <span class="about-highlight about-highlight-green">smoothly</span>, efficiently, and in line with <span class="about-highlight about-highlight-orange">business requirements</span>.
-                        </p>
-                        <p class="about-text">
-                            My approach is built on <span class="about-highlight about-highlight-green">clear communication</span>, practical execution, and a strong focus on
-                            delivering solutions that genuinely support <span class="about-highlight about-highlight-orange">business goals</span> without unnecessary complexity.
-                        </p>
+                        <h2 data-scroll-reveal-text>I&rsquo;m Damitha, based in Sri Lanka. I help businesses build dependable digital solutions with clarity and purpose.</h2>
+
+                        <div class="about-point-list">
+                            <article class="about-point">
+                                <h3>What I Do</h3>
+                                <p>I develop websites and systems, including business websites, e-commerce platforms, and custom solutions built around your needs.</p>
+                            </article>
+
+                            <article class="about-point">
+                                <h3>How I Help You</h3>
+                                <p>I focus on building solutions that simplify your workflow, reduce manual work, and give you a system you can rely on, as your business grows.</p>
+                            </article>
+                        </div>
                     </div>
 
                     <div class="about-media">
                         <div class="about-media-frame">
-                            <img src="assets/images/me-without-bg.png" alt="Damitha Nayanajith portrait">
+                            <img src="assets/images/me.png" alt="Damitha Nayanajith portrait">
+                            <div class="about-media-caption">
+                                <span class="about-media-name">Damitha Nayanajith</span>
+                                <span class="about-media-role">Website &amp; System Developer</span>
+                            </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="why-choose-section" id="why-choose-me">
+                <div class="container">
+                    <div class="why-choose-header">
+                        <p class="section-label">Why Choose Me</p>
+                        <h2>Why working with me makes your project simpler, more reliable, and built to last.</h2>
+                    </div>
+
+                    <div class="why-choose-list">
+                        <article class="why-choose-item">
+                            <h3>Built for real business use</h3>
+                            <p>I focus on solutions that fit actual workflows, reduce friction, and support the way your business operates day to day.</p>
+                        </article>
+
+                        <article class="why-choose-item">
+                            <h3>Clear, maintainable execution</h3>
+                            <p>Everything is built with clarity in mind, so your website or system stays easier to manage, improve, and scale over time.</p>
+                        </article>
+
+                        <article class="why-choose-item">
+                            <h3>Long-term reliability</h3>
+                            <p>The goal is not just to deliver something that looks good, but to give you a dependable digital foundation your business can keep growing on.</p>
+                        </article>
                     </div>
                 </div>
             </section>
@@ -547,7 +581,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                 <div class="container">
                     <div class="testimonials-header">
                         <p class="section-label">Testimonials</p>
-                        <h2>What clients have said about working with me.</h2>
+                        <h2>What clients have said about working with me</h2>
                     </div>
 
                     <div class="testimonials-slider" data-testimonials-slider>
@@ -662,7 +696,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                     <div class="contact-layout">
                         <div class="contact-copy">
                             <p class="section-label">Contact</p>
-                            <h2>Let&rsquo;s discuss your next project.</h2>
+                            <h2>Let&rsquo;s discuss your next project</h2>
                             <p class="contact-intro">
                                 For project inquiries, system improvements, or ongoing support, feel free to get in
                                 touch.

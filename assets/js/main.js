@@ -1089,6 +1089,61 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    function initScrollRevealText() {
+        var heading = document.querySelector('[data-scroll-reveal-text]');
+
+        if (!heading) {
+            return;
+        }
+
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        var sourceText = heading.textContent || '';
+        var words = sourceText.trim().split(/\s+/).filter(Boolean);
+
+        if (!words.length) {
+            return;
+        }
+
+        heading.classList.add('scroll-reveal-text');
+        heading.textContent = '';
+
+        var wordNodes = words.map(function (word, index) {
+            var wordSpan = document.createElement('span');
+            wordSpan.className = 'scroll-reveal-word';
+            wordSpan.textContent = word;
+            heading.appendChild(wordSpan);
+
+            if (index < words.length - 1) {
+                heading.appendChild(document.createTextNode(' '));
+            }
+
+            return wordSpan;
+        });
+
+        function updateReveal() {
+            var rect = heading.getBoundingClientRect();
+            var viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+            var start = viewportHeight * 0.88;
+            var end = viewportHeight * 0.24;
+            var progress = (start - rect.top) / (start - end);
+
+            progress = Math.max(0, Math.min(1, progress));
+
+            var revealedCount = Math.round(progress * wordNodes.length);
+
+            wordNodes.forEach(function (node, index) {
+                node.classList.toggle('is-revealed', index < revealedCount);
+            });
+        }
+
+        updateReveal();
+        window.addEventListener('scroll', updateReveal, { passive: true });
+        window.addEventListener('resize', updateReveal);
+    }
+
     initLenis();
     initMobileNav();
     syncHeaderState();
@@ -1100,6 +1155,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initPortfolioSlider();
     initTestimonialsSlider();
     initTestimonialReviewModal();
+    initScrollRevealText();
     initSingleCheckboxGroups();
     initContactSelects();
     initContactForm();

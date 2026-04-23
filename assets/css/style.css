@@ -24,12 +24,14 @@
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
     margin: 0;
     font-family: 'Manrope', sans-serif;
-    color: var(--text);
+    color: #FFFFFFA3;
     overflow-x: hidden;
     background:
         radial-gradient(circle at top left, rgba(184, 92, 56, 0.16), transparent 34%),
@@ -430,7 +432,7 @@ img {
 
 .hero-text {
     margin: 0;
-    color: #BBBBBB;
+    color: #FFFFFFA3;
     font-size: 1.12rem;
     line-height: 1.75;
     max-width: 680px;
@@ -539,7 +541,7 @@ img {
     color: #b8b8b8;
     font-size: 1.05rem;
     line-height: 1.8;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .portfolio-slider {
@@ -709,7 +711,7 @@ img {
     color: #b8b8b8;
     line-height: 1.75;
     font-size: 1.05rem;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .portfolio-project-link {
@@ -919,9 +921,9 @@ img {
 .portfolio-grid-card {
     position: relative;
     display: block;
-    min-height: 440px;
+    aspect-ratio: 3 / 2;
     overflow: hidden;
-    border-radius: 15px;
+    border-radius: 5px;
     background: #0e0f13;
     color: inherit;
     isolation: isolate;
@@ -933,7 +935,7 @@ img {
     inset: auto 0 0;
     z-index: 1;
     height: 35%;
-    background: linear-gradient(180deg, rgba(4, 4, 6, 0) 0%, rgba(4, 4, 6, 0.4) 65%, rgba(4, 4, 6, 0.6) 100%);
+    background: linear-gradient(180deg, rgba(4, 4, 6, 0) 0%, rgba(4, 4, 6, 0.5) 65%, rgba(4, 4, 6, 0.7) 100%);
     pointer-events: none;
 }
 
@@ -1144,7 +1146,7 @@ img {
 .project-gallery-main {
     aspect-ratio: 3 / 2;
     overflow: hidden;
-    border-radius: 22px;
+    border-radius: 10px;
     background: rgba(255, 255, 255, 0.04);
 }
 
@@ -1177,14 +1179,14 @@ img {
     color: #bbbbbb;
     font-size: 1.15rem;
     line-height: 1.8;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .project-description p {
     margin: 0 0 5px;
-    color: #bbbbbb;
+    color: #FFFFFFA3;
     line-height: 1.85;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .project-description h3 {
@@ -1208,13 +1210,13 @@ img {
 
 .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-    gap: 32px;
-    align-items: center;
+    grid-template-columns: minmax(0, 70%) minmax(0, 30%);
+    gap: 100px;
+    align-items: start;
 }
 
 .section-label {
-    margin: 0 0 0;
+    margin: 0 0 20px;
     font-size: 14px;
     font-weight: 600;
     text-transform: uppercase;
@@ -1222,80 +1224,117 @@ img {
     color: rgba(255, 255, 255, 0.7);
 }
 
+.about-copy {
+    display: grid;
+}
+
 .about-copy h2 {
-    margin: 0 0 24px;
-    max-width: 620px;
+    margin: 0;
+    max-width: 980px;
     font-size: 3rem;
     line-height: 1.2;
     font-weight: 500;
     letter-spacing: -0.02em;
 }
 
-.about-highlight {
+.scroll-reveal-text {
+    color: rgba(255, 255, 255, 0.34);
+}
+
+.scroll-reveal-word {
     color: inherit;
+    transition: color 180ms linear;
 }
 
-.about-highlight-blue {
-    color: #8faee8;
+.scroll-reveal-word.is-revealed {
+    color: #ffffff;
 }
 
-.about-highlight-green {
-    color: #9bc9a6;
+.about-point-list {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 60px;
 }
 
-.about-highlight-orange {
-    color: #d8b07a;
+.about-point {
+    display: grid;
+    align-content: start;
+    gap: 18px;
 }
 
-.about-text {
-    margin: 0 0 18px;
-    max-width: 620px;
-    color: #bbbbbb;
-    font-size: 1.125rem;
-    line-height: 1.8;
-    font-weight: 300;
+.about-point h3 {
+    margin: 0;
+    color: #f2f2f2;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 600;
 }
 
-.about-text:last-child {
-    margin-bottom: 0;
+.about-point p {
+    margin: 0;
+    max-width: 520px;
+    color: #FFFFFFA3;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    font-weight: 400;
 }
 
 .about-media {
     display: grid;
-    place-items: center;
+    justify-items: end;
+    margin-top: 48px;
 }
 
 .about-media-frame {
     position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    width: min(100%, 500px);
-    min-height: 620px;
+    display: block;
+    width: min(100%, 460px);
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
-.about-media-frame::before {
+.about-media-frame::after {
     content: '';
     position: absolute;
-    inset: 42px 20px 18px;
-    border-radius: 36px;
-    background:
-        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.08), transparent 32%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    inset: auto 0 0;
+    z-index: 1;
+    height: 35%;
+    background: linear-gradient(180deg, rgba(4, 4, 6, 0) 0%, rgba(4, 4, 6, 0.5) 65%, rgba(4, 4, 6, 0.7) 100%);
     pointer-events: none;
 }
 
 .about-media img {
-    position: relative;
-    z-index: 1;
     display: block;
     width: 100%;
-    max-width: 500px;
     height: auto;
-    filter: grayscale(100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+}
+
+.about-media-caption {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    z-index: 2;
+    display: grid;
+    gap: 6px;
+}
+
+.about-media-name {
+    color: #f3f3f3;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.about-media-role {
+    color: #FFFFFFA3;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: -0.02em;
 }
 
 .about-panel {
@@ -1325,7 +1364,59 @@ img {
     color: #b8b8b8;
     line-height: 1.7;
     font-size: 1rem;
-    font-weight: 300;
+    font-weight: 400;
+}
+
+.why-choose-section {
+    padding: 120px 0;
+    background: #060606;
+    color: #e8e8e8;
+}
+
+.why-choose-header {
+    display: grid;
+    gap: 24px;
+    margin-bottom: 56px;
+}
+
+.why-choose-header h2 {
+    margin: 0;
+    max-width: 18ch;
+    font-size: 3rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.why-choose-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.why-choose-item {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.95fr) minmax(0, 1.3fr);
+    gap: 48px;
+    align-items: start;
+    padding: 34px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.why-choose-item h3 {
+    margin: 0;
+    color: #f1f1f1;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.why-choose-item p {
+    margin: 0;
+    max-width: 700px;
+    color: #FFFFFFA3;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    font-weight: 400;
 }
 
 .testimonials-section {
@@ -1423,7 +1514,7 @@ img {
 
 .testimonial-body {
     display: grid;
-    gap: 20px;
+    gap: 30px;
 }
 
 .testimonial-top {
@@ -1493,7 +1584,7 @@ img {
 
 .testimonial-quote {
     margin: 0;
-    color: #d6d6d6;
+    color: #FFFFFFA3;
     font-size: 1.35rem;
     line-height: 1.7;
     font-weight: 400;
@@ -1506,7 +1597,7 @@ img {
     padding: 0;
     border: 0;
     background: transparent;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.6);
     font: inherit;
     font-size: 0.92em;
     font-weight: 600;
@@ -1524,7 +1615,7 @@ img {
 .testimonial-meta {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
     padding-top: 60px;
 }
 
@@ -1532,9 +1623,9 @@ img {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: #f1f1f1;
@@ -1553,7 +1644,7 @@ img {
 
 .testimonial-meta-copy {
     display: grid;
-    gap: 4px;
+    gap: 5px;
 }
 
 .testimonial-client-name {
@@ -1624,7 +1715,7 @@ body.has-review-modal {
     width: 42px;
     height: 42px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
+    border-radius: 6px;
     background: rgba(255, 255, 255, 0.05);
     color: rgba(255, 255, 255, 0.86);
     cursor: pointer;
@@ -1660,10 +1751,10 @@ body.has-review-modal {
 .contact-intro {
     margin: 18px 0 0;
     max-width: 520px;
-    color: #bbbbbb;
+    color: #FFFFFFA3;
     font-size: 1.125rem;
     line-height: 1.8;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .contact-methods {
@@ -1681,7 +1772,7 @@ body.has-review-modal {
     width: fit-content;
     padding: 0 0 6px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255, 255, 255, 0.70);
     text-decoration: none;
     transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -2031,7 +2122,7 @@ body.has-review-modal {
     color: #a9a9af;
     line-height: 1.8;
     font-size: 1rem;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 .footer-links {
@@ -2136,8 +2227,9 @@ body.has-review-modal {
         width: fit-content;
     }
 
-    .portfolio-grid-card {
-        min-height: 400px;
+    .about-point-list {
+        grid-template-columns: 1fr;
+        gap: 32px;
     }
 
     .testimonials-header {
@@ -2146,14 +2238,12 @@ body.has-review-modal {
 
     .about-media {
         place-items: center;
+        margin-top: 0;
     }
 
-    .about-media-frame {
-        min-height: 560px;
-    }
-
-    .about-media-frame::before {
-        inset: 36px 18px 14px;
+    .why-choose-item {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .contact-methods,
@@ -2182,6 +2272,7 @@ body.has-review-modal {
 
     .testimonials-slider-frame.is-mobile-slider {
         cursor: auto;
+        touch-action: pan-x;
     }
 
     .testimonials-slider-frame.is-mobile-slider::before,
@@ -2226,12 +2317,17 @@ body.has-review-modal {
     }
 
     .hero-section {
-        padding: 140px 0;
+        min-height: 100vh;
+        height: 100vh;
+        padding: 140px 0 60px;
+        align-items: flex-end;
+        background:
+            url('../images/hero mobile.png') center center / cover no-repeat;
     }
 
     .hero-content h1 {
         margin-top: 18px;
-        font-size: 3rem;
+        font-size: 2.2rem;
     }
 
     .hero-text {
@@ -2242,6 +2338,7 @@ body.has-review-modal {
     .portfolio-section,
     .portfolio-grid-section,
     .about-section,
+    .why-choose-section,
     .testimonials-section,
     .contact-section {
         padding: 80px 0;
@@ -2252,9 +2349,10 @@ body.has-review-modal {
     .project-gallery-heading-copy h1,
     .project-not-found h1,
     .about-copy h2,
-    .testimonials-heading h2,
+    .why-choose-header h2,
+    .testimonials-header h2,
     .contact-copy h2 {
-        font-size: 2.25rem;
+        font-size: 2rem;
     }
 
     .portfolio-intro,
@@ -2270,23 +2368,36 @@ body.has-review-modal {
         gap: 20px;
     }
 
-    .portfolio-grid-card {
-        min-height: 360px;
-    }
-
     .portfolio-grid-content {
-        left: 20px;
-        right: 20px;
-        bottom: 20px;
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
     }
 
     .portfolio-grid-content h3 {
-        font-size: 1.55rem;
+        font-size: 1.1rem;
     }
 
     .portfolio-grid-content p {
         font-size: 0.95rem;
         line-height: 1.6;
+    }
+
+    .why-choose-header {
+        margin-bottom: 36px;
+    }
+
+    .why-choose-item {
+        padding: 24px 0;
+    }
+
+    .why-choose-item h3 {
+        font-size: 1.25rem;
+    }
+
+    .why-choose-item p {
+        font-size: 1rem;
+        line-height: 1.7;
     }
 
     .testimonials-track {
@@ -2296,6 +2407,21 @@ body.has-review-modal {
     .testimonial-slide {
         flex-basis: 100%;
         max-width: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    .testimonial-card {
+        padding: 30px 20px;
+    }
+
+    .testimonial-meta {
+        padding-top: 30px;
+    }
+
+    .testimonial-quote,
+    .review-modal-quote {
+        font-size: 1.1rem;
     }
 
     .review-modal {
@@ -2304,10 +2430,6 @@ body.has-review-modal {
 
     .review-modal-card {
         padding: 28px 22px;
-    }
-
-    .review-modal-quote {
-        font-size: 1.05rem;
     }
 
     .review-modal-dialog {
