@@ -66,7 +66,7 @@ $isEditMode = !empty($project['id']);
 
     <div class="admin-field">
         <label for="summary">Summary</label>
-        <textarea id="summary" name="summary" rows="4" required><?php echo htmlspecialchars((string) $project['summary']); ?></textarea>
+        <textarea id="summary" name="summary" rows="4"><?php echo htmlspecialchars((string) $project['summary']); ?></textarea>
         <?php if (isset($errors['summary'])): ?><small class="admin-field-error"><?php echo htmlspecialchars($errors['summary']); ?></small><?php endif; ?>
     </div>
 

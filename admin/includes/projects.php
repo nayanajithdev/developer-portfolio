@@ -166,10 +166,6 @@ function validateProjectInput(array $input, ?array $file = null, ?int $ignoreId 
         $errors['project_type'] = 'Project type is required.';
     }
 
-    if ($data['summary'] === '') {
-        $errors['summary'] = 'Summary is required.';
-    }
-
     if ($data['slug'] === '') {
         $data['slug'] = slugify($data['title']);
     } else {
