@@ -78,15 +78,15 @@ $siteDescription = $project !== null && trim((string) ($project['summary'] ?? ''
     <div class="page-shell">
         <header class="site-header is-scrolled">
             <div class="container header-inner">
-                <a class="brand" href="<?php echo htmlspecialchars(projectAppUrl('index.php#home')); ?>">
+                <a class="brand" href="<?php echo htmlspecialchars(projectAppUrl('/#home')); ?>">
                     <img class="brand-logo" src="<?php echo htmlspecialchars(projectAppUrl('assets/images/logo.png')); ?>" alt="D. Nayanajith logo">
                 </a>
 
                 <nav class="main-nav" aria-label="Primary">
-                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#home')); ?>">Home</a>
-                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#projects')); ?>">Projects</a>
-                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#about')); ?>">About</a>
-                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>">Contact</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('/#home')); ?>">Home</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('/#projects')); ?>">Projects</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('/#about')); ?>">About</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('/#contact')); ?>">Contact</a>
                 </nav>
 
                 <div class="header-actions">
@@ -98,7 +98,7 @@ $siteDescription = $project !== null && trim((string) ($project['summary'] ?? ''
                     </a>
 
                     <div class="primary-btn header-cta-wrap">
-                        <a class="button button-primary header-cta" href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>">Let's Talk</a>
+                        <a class="button button-primary header-cta" href="<?php echo htmlspecialchars(projectAppUrl('/#contact')); ?>">Let's Talk</a>
                     </div>
                 </div>
 
@@ -117,10 +117,10 @@ $siteDescription = $project !== null && trim((string) ($project['summary'] ?? ''
 
             <div class="mobile-nav-sheet">
                 <nav class="mobile-nav-links" aria-label="Mobile">
-                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#home')); ?>" data-mobile-nav-link>Home</a>
-                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#projects')); ?>" data-mobile-nav-link>Projects</a>
-                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#about')); ?>" data-mobile-nav-link>About</a>
-                    <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>" data-mobile-nav-link>Contact</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('/#home')); ?>" data-mobile-nav-link>Home</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('/#projects')); ?>" data-mobile-nav-link>Projects</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('/#about')); ?>" data-mobile-nav-link>About</a>
+                    <a href="<?php echo htmlspecialchars(projectAppUrl('/#contact')); ?>" data-mobile-nav-link>Contact</a>
                 </nav>
 
                 <div class="mobile-nav-socials" aria-label="Social links">
@@ -132,7 +132,7 @@ $siteDescription = $project !== null && trim((string) ($project['summary'] ?? ''
 
                 <div class="mobile-nav-footer">
                     <div class="primary-btn mobile-nav-cta">
-                        <a class="button button-primary" href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>" data-mobile-nav-link>Let's Talk</a>
+                        <a class="button button-primary" href="<?php echo htmlspecialchars(projectAppUrl('/#contact')); ?>" data-mobile-nav-link>Let's Talk</a>
                     </div>
                 </div>
             </div>
@@ -244,10 +244,10 @@ $siteDescription = $project !== null && trim((string) ($project['summary'] ?? ''
                 <div class="footer-links">
                     <div class="footer-column">
                         <span class="footer-title">Navigation</span>
-                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#home')); ?>">Home</a>
-                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#projects')); ?>">Projects</a>
-                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#about')); ?>">About</a>
-                        <a href="<?php echo htmlspecialchars(projectAppUrl('index.php#contact')); ?>">Contact</a>
+                        <a href="<?php echo htmlspecialchars(projectAppUrl('/#home')); ?>">Home</a>
+                        <a href="<?php echo htmlspecialchars(projectAppUrl('/#projects')); ?>">Projects</a>
+                        <a href="<?php echo htmlspecialchars(projectAppUrl('/#about')); ?>">About</a>
+                        <a href="<?php echo htmlspecialchars(projectAppUrl('/#contact')); ?>">Contact</a>
                     </div>
 
                     <div class="footer-column">
