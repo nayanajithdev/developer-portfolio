@@ -537,6 +537,7 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                                 <p>I focus on building solutions that simplify your workflow, reduce manual work, and give you a system you can rely on, as your business grows.</p>
                             </article>
                         </div>
+
                     </div>
 
                     <div class="about-media">
@@ -544,8 +545,150 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                             <img src="assets/images/me.png" alt="Damitha Nayanajith portrait">
                             <div class="about-media-caption">
                                 <span class="about-media-name">Damitha Nayanajith</span>
-                                <span class="about-media-role">Website &amp; System Developer</span>
+                                <span class="about-media-role">Web Developer &amp; Designer</span>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container about-details-grid">
+                    <div class="about-details-heading">
+                        <h3>Tools &amp; Technologies <br>Used in My Work</h3>
+                    </div>
+
+                    <div class="about-details-content">
+                        <div class="about-tools-grid">
+                            <section class="about-tool-group" aria-labelledby="about-tools-development">
+                                <h3 id="about-tools-development">Development Tools</h3>
+                                <div class="about-tool-items">
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="assets/images/wordpress-icon.svg" alt="WordPress icon">
+                                        </div>
+                                        <span class="about-tool-label">WordPress</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="assets/images/shopify.svg" alt="Shopify icon">
+                                        </div>
+                                        <span class="about-tool-label">Shopify</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="VS Code icon">
+                                        </div>
+                                        <span class="about-tool-label">VS Code</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon about-tool-icon-muted">
+                                            <img src="assets/images/icons8-github-250.svg" alt="GitHub icon">
+                                        </div>
+                                        <span class="about-tool-label">GitHub</span>
+                                    </article>
+                                </div>
+                            </section>
+
+                            <section class="about-tool-group" aria-labelledby="about-tools-technologies">
+                                <h3 id="about-tools-technologies">Core Technologies</h3>
+                                <div class="about-tool-items">
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML icon">
+                                        </div>
+                                        <span class="about-tool-label">HTML</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS icon">
+                                        </div>
+                                        <span class="about-tool-label">CSS</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript icon">
+                                        </div>
+                                        <span class="about-tool-label">JavaScript</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="assets/images/PHP.svg" alt="PHP icon">
+                                        </div>
+                                        <span class="about-tool-label">PHP</span>
+                                    </article>
+                                </div>
+                            </section>
+
+                            <section class="about-tool-group" aria-labelledby="about-tools-design">
+                                <h3 id="about-tools-design">Design</h3>
+                                <div class="about-tool-items">
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma icon">
+                                        </div>
+                                        <span class="about-tool-label">Figma</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/xd/xd-original.svg" alt="Adobe XD icon">
+                                        </div>
+                                        <span class="about-tool-label">Adobe XD</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-original.svg" alt="Photoshop icon">
+                                        </div>
+                                        <span class="about-tool-label">Photoshop</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/illustrator/illustrator-original.svg" alt="Illustrator icon">
+                                        </div>
+                                        <span class="about-tool-label">Illustrator</span>
+                                    </article>
+                                </div>
+                            </section>
+
+                            <section class="about-tool-group" aria-labelledby="about-tools-ai">
+                                <h3 id="about-tools-ai">AI-Assisted Tools</h3>
+                                <div class="about-tool-items">
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon about-tool-icon-dark">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/ChatGPT-Logo.svg" alt="ChatGPT icon">
+                                        </div>
+                                        <span class="about-tool-label">ChatGPT</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="assets/images/claude-color.svg" alt="Claude icon">
+                                        </div>
+                                        <span class="about-tool-label">Claude</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="assets/images/deepseek-color.svg" alt="DeepSeek icon">
+                                        </div>
+                                        <span class="about-tool-label">DeepSeek</span>
+                                    </article>
+
+                                    <article class="about-tool-card">
+                                        <div class="about-tool-icon">
+                                            <img src="assets/images/antigravity-color.svg" alt="Antigravity icon">
+                                        </div>
+                                        <span class="about-tool-label">Antigravity</span>
+                                    </article>
+                                </div>
+                            </section>
                         </div>
                     </div>
                 </div>
@@ -646,6 +789,26 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                                     </article>
                                 <?php endforeach; ?>
                             </div>
+                        </div>
+
+                        <div class="testimonials-autoplay">
+                            <button class="testimonials-autoplay-toggle" type="button" data-testimonials-autoplay-toggle aria-label="Pause testimonials autoplay" aria-pressed="false">
+                                <svg class="testimonials-autoplay-ring" viewBox="0 0 64 64" aria-hidden="true">
+                                    <circle class="testimonials-autoplay-ring-track" cx="32" cy="32" r="28"></circle>
+                                    <circle class="testimonials-autoplay-ring-progress" cx="32" cy="32" r="28"></circle>
+                                </svg>
+                                <span class="testimonials-autoplay-icon testimonials-autoplay-icon-pause" data-testimonials-pause-icon aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="14" y="3" width="5" height="18" rx="1"></rect>
+                                        <rect x="5" y="3" width="5" height="18" rx="1"></rect>
+                                    </svg>
+                                </span>
+                                <span class="testimonials-autoplay-icon testimonials-autoplay-icon-play" data-testimonials-play-icon aria-hidden="true" hidden>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
+                                    </svg>
+                                </span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -816,13 +979,14 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                     </div>
                 </div>
             </section>
+
         </main>
 
         <footer class="site-footer">
             <div class="container footer-inner">
                 <div class="footer-brand">
                     <img class="footer-logo" src="assets/images/logo.png" alt="D. Nayanajith logo">
-                    <p>WordPress and eCommerce developer building reliable digital experiences for businesses.</p>
+                    <p>Independent developer focused on thoughtful design, practical development, and dependable long-term support.</p>
                 </div>
 
                 <div class="footer-links">
