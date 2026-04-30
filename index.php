@@ -13,7 +13,9 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 $contactFormDefaults = [
     'name' => '',
     'email' => '',
+    'phone' => '',
     'service_type' => '',
+    'start_timeline' => '',
     'budget_range' => '',
     'message' => '',
     'inquiry_type' => '',
@@ -25,6 +27,12 @@ $contactServices = [
     'bug_fix' => 'Bug Fix',
     'redesign' => 'Redesign',
     'other' => 'Other',
+];
+
+$contactStartTimelines = [
+    'immediately' => 'Immediately',
+    'interested' => 'Interested',
+    'just_looking' => 'Just Looking',
 ];
 
 $contactInquiryTypes = [
@@ -283,7 +291,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['form_type'] ?? ''
     $contactFormData = [
         'name' => trim((string) ($_POST['name'] ?? '')),
         'email' => trim((string) ($_POST['email'] ?? '')),
+        'phone' => trim((string) ($_POST['phone'] ?? '')),
         'service_type' => trim((string) ($_POST['service_type'] ?? '')),
+        'start_timeline' => trim((string) ($_POST['start_timeline'] ?? '')),
         'budget_range' => trim((string) ($_POST['budget_range'] ?? '')),
         'message' => trim((string) ($_POST['message'] ?? '')),
         'inquiry_type' => trim((string) ($_POST['inquiry_type'] ?? '')),
@@ -301,6 +311,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['form_type'] ?? ''
         $contactFormError = 'Please enter a valid email address.';
     } elseif (!isset($contactServices[$contactFormData['service_type']])) {
         $contactFormError = 'Please select how I can help you.';
+    } elseif ($contactFormData['start_timeline'] !== '' && !isset($contactStartTimelines[$contactFormData['start_timeline']])) {
+        $contactFormError = 'Please select a valid start timeline.';
     } elseif ($contactFormData['message'] === '' || mb_strlen($contactFormData['message']) < 10) {
         $contactFormError = 'Please enter a short message about your project.';
     } elseif ($contactFormData['inquiry_type'] !== '' && !isset($contactInquiryTypes[$contactFormData['inquiry_type']])) {
@@ -316,18 +328,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['form_type'] ?? ''
         $fromEmail = (string) ($contactSettings['from_email'] ?? $recipientEmail);
         $fromName = (string) ($contactSettings['from_name'] ?? 'Portfolio Website');
         $serviceLabel = $contactServices[$contactFormData['service_type']];
+        $timelineLabel = $contactFormData['start_timeline'] !== '' ? ($contactStartTimelines[$contactFormData['start_timeline']] ?? 'Not specified') : 'Not specified';
         $inquiryLabel = $contactFormData['inquiry_type'] !== '' ? ($contactInquiryTypes[$contactFormData['inquiry_type']] ?? 'Not specified') : 'Not specified';
         $budgetLabel = $contactFormData['budget_range'] !== '' ? $contactFormData['budget_range'] : 'Not specified';
+        $phoneLabel = $contactFormData['phone'] !== '' ? $contactFormData['phone'] : 'Not specified';
 
         $subject = sprintf('New inquiry from %s', $contactFormData['name']);
         $bodyLines = [
             'New inquiry received from the portfolio website.',
             '',
-            'Name: ' . $contactFormData['name'],
-            'Email: ' . $contactFormData['email'],
-            'Service: ' . $serviceLabel,
-            'Budget range: ' . $budgetLabel,
-            'Inquiry type: ' . $inquiryLabel,
+            'Client Name: ' . $contactFormData['name'],
+            'Client Email: ' . $contactFormData['email'],
+            'Mobile Number: ' . $phoneLabel,
+            'Requested Service: ' . $serviceLabel,
+            'Start Timeline: ' . $timelineLabel,
+            'Budget Range: ' . $budgetLabel,
+            'Inquiry Type: ' . $inquiryLabel,
             '',
             'Message:',
             $contactFormData['message'],
@@ -363,7 +379,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['form_type'] ?? ''
 
 $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contactServices[$contactFormData['service_type']])
     ? $contactServices[$contactFormData['service_type']]
-    : 'Select a service';
+    : 'How can we help you';
+$selectedTimelineLabel = $contactFormData['start_timeline'] !== '' && isset($contactStartTimelines[$contactFormData['start_timeline']])
+    ? $contactStartTimelines[$contactFormData['start_timeline']]
+    : 'When are you ready to get started?';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -478,14 +497,6 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
                             <p class="section-label">Portfolio</p>
                             <h2 id="portfolio-grid-title">Selected work built for <br>real business goals</h2>
                         </div>
-
-                        <a class="portfolio-grid-more" href="https://github.com/ddnayanajith" target="_blank" rel="noopener">
-                            <span>See More Works</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M7 7h10v10"></path>
-                                <path d="M7 17 17 7"></path>
-                            </svg>
-                        </a>
                     </div>
 
                     <div class="portfolio-grid-list">
@@ -902,42 +913,57 @@ $selectedServiceLabel = $contactFormData['service_type'] !== '' && isset($contac
 
                                 <div class="contact-form-grid">
                                     <label class="contact-field">
-                                        <span>Name</span>
                                         <input type="text" name="name" placeholder="Your name" value="<?php echo htmlspecialchars($contactFormData['name']); ?>" required>
                                     </label>
 
                                     <label class="contact-field">
-                                        <span>Email</span>
-                                        <input type="email" name="email" placeholder="Your email" value="<?php echo htmlspecialchars($contactFormData['email']); ?>" required>
+                                        <input type="email" name="email" placeholder="Email address" value="<?php echo htmlspecialchars($contactFormData['email']); ?>" required>
                                     </label>
-                                </div>
 
-                                <div class="contact-field">
-                                    <span>How can we help you</span>
-                                    <div class="contact-select <?php echo $contactFormData['service_type'] !== '' ? 'has-value' : ''; ?>" data-contact-select>
-                                        <input type="hidden" name="service_type" value="<?php echo htmlspecialchars($contactFormData['service_type']); ?>">
-                                        <button class="contact-select-trigger" type="button" data-contact-select-trigger aria-expanded="false">
-                                            <span data-contact-select-value data-default-label="Select a service"><?php echo htmlspecialchars($selectedServiceLabel); ?></span>
-                                            <span class="contact-select-arrow" aria-hidden="true"></span>
-                                        </button>
+                                    <label class="contact-field">
+                                        <input type="text" name="phone" placeholder="Phone Number (Optional)" value="<?php echo htmlspecialchars($contactFormData['phone']); ?>">
+                                    </label>
 
-                                        <div class="contact-select-menu" data-contact-select-menu hidden>
-                                            <button class="contact-select-option" type="button" data-value="website">Website</button>
-                                            <button class="contact-select-option" type="button" data-value="system">System</button>
-                                            <button class="contact-select-option" type="button" data-value="bug_fix">Bug Fix</button>
-                                            <button class="contact-select-option" type="button" data-value="redesign">Redesign</button>
-                                            <button class="contact-select-option" type="button" data-value="other">Other</button>
+                                    <div class="contact-field">
+                                        <div class="contact-select <?php echo $contactFormData['service_type'] !== '' ? 'has-value' : ''; ?>" data-contact-select>
+                                            <input type="hidden" name="service_type" value="<?php echo htmlspecialchars($contactFormData['service_type']); ?>">
+                                            <button class="contact-select-trigger" type="button" data-contact-select-trigger aria-expanded="false">
+                                                <span data-contact-select-value data-default-label="How can we help you"><?php echo htmlspecialchars($selectedServiceLabel); ?></span>
+                                                <span class="contact-select-arrow" aria-hidden="true"></span>
+                                            </button>
+
+                                            <div class="contact-select-menu" data-contact-select-menu hidden>
+                                                <button class="contact-select-option" type="button" data-value="website">Website</button>
+                                                <button class="contact-select-option" type="button" data-value="system">System</button>
+                                                <button class="contact-select-option" type="button" data-value="bug_fix">Bug Fix</button>
+                                                <button class="contact-select-option" type="button" data-value="redesign">Redesign</button>
+                                                <button class="contact-select-option" type="button" data-value="other">Other</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <label class="contact-field">
+                                        <input type="text" name="budget_range" placeholder="Budget Range ($50 - $200)" value="<?php echo htmlspecialchars($contactFormData['budget_range']); ?>">
+                                    </label>
+
+                                    <div class="contact-field">
+                                        <div class="contact-select <?php echo $contactFormData['start_timeline'] !== '' ? 'has-value' : ''; ?>" data-contact-select>
+                                            <input type="hidden" name="start_timeline" value="<?php echo htmlspecialchars($contactFormData['start_timeline']); ?>">
+                                            <button class="contact-select-trigger" type="button" data-contact-select-trigger aria-expanded="false">
+                                                <span data-contact-select-value data-default-label="When are you ready to get started?"><?php echo htmlspecialchars($selectedTimelineLabel); ?></span>
+                                                <span class="contact-select-arrow" aria-hidden="true"></span>
+                                            </button>
+
+                                            <div class="contact-select-menu" data-contact-select-menu hidden>
+                                                <button class="contact-select-option" type="button" data-value="immediately">Immediately</button>
+                                                <button class="contact-select-option" type="button" data-value="interested">Interested</button>
+                                                <button class="contact-select-option" type="button" data-value="just_looking">Just looking</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
 
                                 <label class="contact-field">
-                                    <span>Budget Range</span>
-                                    <input type="text" name="budget_range" placeholder="$50 - $2000" value="<?php echo htmlspecialchars($contactFormData['budget_range']); ?>">
-                                </label>
-
-                                <label class="contact-field">
-                                    <span>Message</span>
                                     <textarea name="message" rows="6" placeholder="Tell me about your project" required><?php echo htmlspecialchars($contactFormData['message']); ?></textarea>
                                 </label>
 

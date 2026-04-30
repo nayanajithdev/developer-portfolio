@@ -33,7 +33,7 @@ body {
     font-family: 'Manrope', sans-serif;
     color: #FFFFFFA3;
     overflow-x: hidden;
-    background: #040406 url('../images/hero bg.jpg') center top / cover fixed no-repeat;
+    background: #0a0a0a url('../images/hero bg.jpg') center top / cover fixed no-repeat;
 }
 
 a {
@@ -597,15 +597,15 @@ img {
 }
 
 .portfolio-grid-section {
-    padding: 20px 0 120px;
-    background: #040406;
+    padding: 80px 0 100px;
+    background: #0a0a0a;
     color: #e8e8e8;
 }
 
 .portfolio-grid-header {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
+    grid-template-columns: 1fr;
+    align-items: start;
     gap: 16px;
     margin-bottom: 40px;
 }
@@ -617,36 +617,6 @@ img {
     line-height: 1.2;
     font-weight: 500;
     letter-spacing: -0.02em;
-}
-
-.portfolio-grid-more {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 0 18px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.04);
-    color: #e8e8e8;
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.portfolio-grid-more svg {
-    width: 18px;
-    height: 18px;
-}
-
-.portfolio-grid-more:hover,
-.portfolio-grid-more:focus-visible {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.22);
-    outline: none;
 }
 
 .portfolio-grid-list {
@@ -763,14 +733,14 @@ img {
 
 .about-section {
     padding: 120px 0;
-    background: #040406;
+    background: #101010;
     color: #e8e8e8;
 }
 
 .project-page {
     padding: 160px 0 100px;
     min-height: 100vh;
-    background: #040406;
+    background: #0a0a0a;
     color: #e8e8e8;
 }
 
@@ -1213,7 +1183,7 @@ img {
 .why-choose-section {
     display: none;
     padding: 120px 0;
-    background: #040406;
+    background: #0a0a0a;
     color: #e8e8e8;
 }
 
@@ -1265,7 +1235,7 @@ img {
 
 .testimonials-section {
     padding: 120px 0;
-    background: #040406;
+    background: #0a0a0a;
     color: #e8e8e8;
 }
 
@@ -1320,12 +1290,12 @@ img {
 
 .testimonials-slider-frame::before {
     left: 0;
-    background: linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0) 100%);
+    background: linear-gradient(90deg, #0a0a0a 0%, rgba(10, 10, 10, 0) 100%);
 }
 
 .testimonials-slider-frame::after {
     right: 0;
-    background: linear-gradient(270deg, #050505 0%, rgba(5, 5, 5, 0) 100%);
+    background: linear-gradient(270deg, #0a0a0a 0%, rgba(10, 10, 10, 0) 100%);
 }
 
 .testimonials-track {
@@ -1649,13 +1619,13 @@ body.has-review-modal {
 
 .contact-section {
     padding: 120px 0 100px;
-    background: #040406;
+    background: #101010;
     color: #e8e8e8;
 }
 
 .contact-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(420px, 640px);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 60px;
     align-items: start;
 }
@@ -1671,7 +1641,7 @@ body.has-review-modal {
 
 .contact-intro {
     margin: 18px 0 0;
-    max-width: 520px;
+    max-width: 380px;
     color: #FFFFFFA3;
     font-size: 1.125rem;
     line-height: 1.8;
@@ -1727,15 +1697,16 @@ body.has-review-modal {
 .contact-form-card {
     width: 100%;
     justify-self: stretch;
-    padding: 28px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: #121212;
+    margin-top: 42px;
+    padding: 0;
+    border-radius: 0;
+    border: 0;
+    background: transparent;
 }
 
 .contact-form {
     display: grid;
-    gap: 18px;
+    gap: 20px;
 }
 
 .contact-form-feedback[hidden] {
@@ -1773,7 +1744,7 @@ body.has-review-modal {
 .contact-form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 20px;
 }
 
 .contact-field {
@@ -1862,34 +1833,42 @@ body.has-review-modal {
 .contact-field input,
 .contact-field textarea {
     width: 100%;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.03);
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0;
+    background: transparent;
     color: #f1f1f1;
     font: inherit;
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 500;
 }
 
 .contact-field input {
-    min-height: 54px;
-    padding: 0 16px;
+    min-height: 48px;
+    padding: 0;
 }
 
 .contact-field textarea {
     min-height: 170px;
-    padding: 16px;
+    padding: 0 0 10px;
     resize: vertical;
 }
 
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-    color: #8d8d94;
+    color: rgba(255, 255, 255, 0.56);
+    opacity: 1;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 500;
 }
 
 .contact-field input:focus,
 .contact-field textarea:focus {
     outline: none;
-    border-color: rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.05);
+    border-bottom-color: rgba(255, 255, 255, 0.7);
+    background: transparent;
 }
 
 .contact-select {
@@ -1902,12 +1881,16 @@ body.has-review-modal {
     justify-content: space-between;
     width: 100%;
     min-height: 54px;
-    padding: 0 16px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.03);
-    color: #8d8d94;
+    padding: 0 0 8px;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.56);
     font: inherit;
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 500;
     text-align: left;
     cursor: pointer;
 }
@@ -1915,17 +1898,29 @@ body.has-review-modal {
 .contact-select.is-open .contact-select-trigger,
 .contact-select-trigger:focus-visible {
     outline: none;
-    border-color: rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.05);
+    border-bottom-color: rgba(255, 255, 255, 0.7);
+    background: transparent;
 }
 
 .contact-select.has-value .contact-select-trigger {
     color: #f1f1f1;
 }
 
+.contact-select-trigger [data-contact-select-value] {
+    display: block;
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 500;
+}
+
+.contact-select.has-value .contact-select-trigger [data-contact-select-value] {
+    color: #f1f1f1;
+}
+
 .contact-select-arrow {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     flex: 0 0 auto;
     border-right: 1.5px solid rgba(255, 255, 255, 0.72);
     border-bottom: 1.5px solid rgba(255, 255, 255, 0.72);
@@ -1986,6 +1981,7 @@ body.has-review-modal {
     width: 100%;
     gap: 10px;
     justify-content: center;
+    cursor: pointer;
 }
 
 .contact-form-action .button:disabled,
@@ -2145,13 +2141,13 @@ body.has-review-modal {
         align-items: start;
     }
 
-    .portfolio-grid-more {
-        width: fit-content;
-    }
-
     .about-point-list {
         grid-template-columns: 1fr;
         gap: 32px;
+    }
+
+    .about-grid {
+        gap: 60px;
     }
 
     .testimonials-header {
@@ -2159,8 +2155,13 @@ body.has-review-modal {
     }
 
     .about-media {
+        order: 2;
         place-items: center;
         margin-top: 0;
+    }
+
+    .about-copy {
+        order: 1;
     }
 
     .about-tools-grid {
@@ -2195,6 +2196,10 @@ body.has-review-modal {
         grid-template-columns: 1fr;
     }
 
+    .contact-form-card {
+        margin-top: 0;
+    }
+
     .footer-inner {
         grid-template-columns: 1fr;
     }
@@ -2203,7 +2208,7 @@ body.has-review-modal {
 
 @media (max-width: 720px) {
     body {
-        background: #040406;
+        background: #0a0a0a;
     }
 
     .testimonials-slider-frame::before,
@@ -2227,7 +2232,7 @@ body.has-review-modal {
     }
 
     .container {
-        width: min(calc(100% - 34px), var(--container));
+        width: min(calc(100% - 40px), var(--container));
     }
 
     .site-header {
@@ -2249,7 +2254,7 @@ body.has-review-modal {
         height: 100vh;
         padding: 140px 0 60px;
         align-items: flex-end;
-        background: #040406 url('../images/mobile hero bg.jpg') center center / cover no-repeat;
+        background: #0a0a0a url('../images/mobile hero bg.jpg') center center / cover no-repeat;
     }
 
     .hero-content h1 {
@@ -2268,7 +2273,7 @@ body.has-review-modal {
     .why-choose-section,
     .testimonials-section,
     .contact-section {
-        padding: 80px 0;
+        padding: 60px 0;
     }
 
     .portfolio-grid-header h2,
@@ -2303,15 +2308,20 @@ body.has-review-modal {
     }
 
     .about-details-grid {
+        grid-template-columns: 1fr;
         gap: 36px;
     }
 
     .about-details-heading {
         max-width: none;
+        width: 100%;
+        margin: 0 auto;
+        text-align: center;
+        justify-content: center;
     }
 
     .about-details-heading h3 {
-        font-size: 1.4rem;
+        font-size: 0.8rem;
     }
 
     .about-tools-grid {
@@ -2399,7 +2409,6 @@ body.has-review-modal {
         padding: 20px;
     }
 
-    .contact-form-card,
     .about-item {
         padding: 20px;
     }
@@ -2411,5 +2420,9 @@ body.has-review-modal {
 
     .footer-logo {
         height: 36px;
+    }
+
+    .site-footer {
+        padding-top: 60px;
     }
 }
